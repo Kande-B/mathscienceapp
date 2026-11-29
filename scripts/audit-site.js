@@ -301,7 +301,7 @@ const twPath = path.join(ROOT, 'assets/tailwind.min.css');
 const twSize = fs.existsSync(twPath) ? fs.statSync(twPath).size : 0;
 const swCode = read('sw.js');
 const activeHtmlFiles = [
-  'index.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'revisions.html', 'actualites/index.html',
+  'index.html', 'prof.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'revisions.html', 'actualites/index.html',
   ...pillarFiles,
   ...actuFiles.map(f => 'actualites/' + f),
   ...allRes
@@ -397,11 +397,17 @@ check('P29 : Pôle Révisions (108 Flashcards BO + 40 QCM + 5 Examens Blancs chr
 // 4s. P30 : Bannière OpenGraph 1200x630 (og-banner.png) + OpenDyslexic unifié sur 100 % des hubs & actualités
 const ogPath = path.join(ROOT, 'assets/og-banner.png');
 const ogSize = fs.existsSync(ogPath) ? fs.statSync(ogPath).size : 0;
-const allHubs = ['index.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'revisions.html', 'actualites/index.html', ...pillarFiles];
+const allHubs = ['index.html', 'prof.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'revisions.html', 'actualites/index.html', ...pillarFiles];
 const hubsWithOg = allHubs.filter(f => read(f).includes('assets/og-banner.png')).length;
-const dysTargets = [...pillarFiles, 'actualites/index.html', ...actuFiles.map(f => 'actualites/' + f)];
-const dysOkCount = dysTargets.filter(f => read(f).includes('font-dyslexic') && read(f).includes('Aa Dys')).length;
-check('P30 : Bannière OpenGraph 1200×630 + OpenDyslexic unifié sur 100 % des piliers & actualités', ogSize > 50000 && hubsWithOg === allHubs.length && dysOkCount === dysTargets.length, `og-banner.png ${(ogSize/1024).toFixed(1)} Ko, ${hubsWithOg}/${allHubs.length} hubs OG, ${dysOkCount}/${dysTargets.length} pages OpenDyslexic`);
+const shellCode = read('assets/site-shell.js');
+new Function(shellCode); // vérifie la syntaxe JS de site-shell.js
+const shellProvidesDys = shellCode.includes('font-dyslexic') && shellCode.includes('Aa Dys');
+const dysTargets = ['index.html', 'prof.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'revisions.html', ...pillarFiles, 'actualites/index.html', ...actuFiles.map(f => 'actualites/' + f)];
+const dysOkCount = dysTargets.filter(f => {
+  const h = read(f);
+  return (shellProvidesDys && h.includes('assets/site-shell.js')) || (h.includes('font-dyslexic') && h.includes('Aa Dys'));
+}).length;
+check('P30 : Bannière OpenGraph 1200×630 + OpenDyslexic unifié sur 100 % des hubs, piliers & actualités', ogSize > 50000 && hubsWithOg === allHubs.length && dysOkCount === dysTargets.length, `og-banner.png ${(ogSize/1024).toFixed(1)} Ko, ${hubsWithOg}/${allHubs.length} hubs OG, ${dysOkCount}/${dysTargets.length} pages OpenDyslexic`);
 
 // 4t. P31 : Modale Extrait Gratuit Boutique Fascicules 1-clic + syntaxe JS index.html
 let indexJsOk = true;
@@ -411,9 +417,32 @@ for (const sm of indexHtml.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/g
 }
 check('P31 : Modale Extrait Gratuit Fascicules 1-clic (sans mailto) + 0 erreur JS index.html', indexHtml.includes('fascicule-preview-modal') && indexHtml.includes('openFasciculePreview') && !indexHtml.includes('Demande%20Echantillon') && indexJsOk, '5 fascicules feuilletables + Payhip direct OK');
 
-// 4u. P32 : PWA Service Worker v12 complet avec tous les modules Phase 2
-const swP32Ok = swCode.includes('v12') && swCode.includes('revisions.html') && swCode.includes('revisions-data.js') && swCode.includes('tp-maths-interactive.js') && swCode.includes('og-banner.png');
-check('P32 : Service Worker PWA v12 complet (tous modules Phase 1 + Phase 2 hors-ligne)', swP32Ok, 'sw.js v12 synchronisé');
+// 4u. P32 : PWA Service Worker v13 complet avec tous les modules Phase 1 + Phase 2 + V3
+const swP32Ok = swCode.includes('v13') && swCode.includes('prof.html') && swCode.includes('site-shell.js') && swCode.includes('revisions.html') && swCode.includes('revisions-data.js') && swCode.includes('tp-maths-interactive.js') && swCode.includes('og-banner.png');
+check('P32 : Service Worker PWA v13 complet (Phase 1 + Phase 2 + Architecture V3 hors-ligne)', swP32Ok, 'sw.js v13 synchronisé');
+
+// 4v. Architecture V3 (V3-1 Stepper 6 étapes, V3-2 Navbar 5 piliers, V3-3 Espace Prof & 6 Portails, V3-4 Accueil Double Vue)
+const strayRegexArt = activeHtmlFiles.filter(f => /\$1\s*<i\b/.test(read(f)));
+check('V3-0 : 0 artefact HTML parasite ($1) sur l\'ensemble du site', strayRegexArt.length === 0, `${strayRegexArt.length} fichier(s)`);
+
+const ppCssCode = read('assets/profpro-ui.css');
+const seqFolderCount = (ppJsCode.match(/"ressources\/[^"]+":\s*\[/g) || []).length;
+check('V3-1 : Stepper 6 étapes de séquence (SEQ_FILES_V3) déployé dans profpro-ui.js/.css', seqFolderCount >= 110 && ppJsCode.includes('pp-stepper') && ppCssCode.includes('#pp-stepper'), `${seqFolderCount} séquences mappées + CSS stepper actifs`);
+
+const shellTargets = ['index.html', 'prof.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'revisions.html', 'actualites/index.html', ...pillarFiles, ...actuFiles.map(f => 'actualites/' + f)];
+const shellDeployed = shellTargets.filter(f => read(f).includes('id="site-navbar"') && read(f).includes('assets/site-shell.js')).length;
+check('V3-2 : Navbar unifiée 5 piliers + Drawer mobile (site-shell.js) sur 100 % des hubs, portails & actualités', shellDeployed === shellTargets.length, `${shellDeployed}/${shellTargets.length} pages unifiées`);
+
+const profHtml = read('prof.html');
+const profProgCount = allRes.filter(f => f.includes('progression_') && profHtml.includes(f)).length;
+const portalsInteractive = pillarFiles.filter(f => {
+  const h = read(f);
+  return h.includes('id="portal-controls"') && h.includes('filterPortalSubject') && h.includes('profpro_progress_v1') && h.includes('copyShareLink');
+}).length;
+check('V3-3 : Espace Enseignants prof.html (11 progressions, 0 Imprimer) + 6 Portails Niveaux interactifs', exists('prof.html') && profProgCount === 11 && !profHtml.includes('window.print()') && portalsInteractive === 6, `prof.html OK (${profProgCount}/11 progressions), ${portalsInteractive}/6 portails interactifs`);
+
+const v3HomeOk = indexHtml.includes('id="view-niveaux"') && indexHtml.includes('id="view-classes"') && indexHtml.includes('switchCatalogView') && indexHtml.includes('setHeroRole') && indexHtml.includes('id="magazine-preview"') && indexHtml.includes('prof.html') && indexHtml.includes("params.get('tool')");
+check('V3-4 : Accueil index.html V3 (Sélecteur Élève/Prof, Double Vue 6 Niveaux/25 Classes, Aperçu Magazine 3 articles)', v3HomeOk, 'Hero personnalisé + Double Vue + Magazine + ?tool= OK');
 
 // 5. Sitemap check
 const sitemap = read('sitemap.xml');

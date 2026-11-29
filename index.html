@@ -214,160 +214,108 @@
 
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
 
-    <!-- TOP ANNOUNCEMENT / STATUS BAR -->
-    <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-purple-900 text-white text-xs py-2 px-4 border-b border-indigo-700/50">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <span class="flex h-2 w-2 relative">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span class="font-semibold tracking-wide">Rentrée 2026-2027 • Référentiels Officiels Éducation Nationale &amp; Enseignement Supérieur</span>
-            </div>
-            <div class="flex items-center gap-4 text-[11px] font-medium">
-                <a href="actualites/index.html" class="hover:text-indigo-200 transition-colors flex items-center gap-1"><i class="fa-solid fa-newspaper"></i> Guides &amp; Actus (44)</a>
-                <span class="text-indigo-400/50">|</span>
-                <a href="ressources/terminale/progression_sciences.html" class="hover:text-indigo-200 transition-colors flex items-center gap-1"><i class="fa-solid fa-compass"></i> Repères Terminale</a>
-                <span class="text-indigo-400/50">|</span>
-                <a href="ressources/postbac/progression_postbac.html" class="hover:text-indigo-200 transition-colors flex items-center gap-1"><i class="fa-solid fa-graduation-cap"></i> Repères Post-Bac</a>
-                <span class="text-indigo-400/50">|</span>
-                <button onclick="toggleDyslexicFont()" id="dyslexic-toggle-btn" class="hover:text-indigo-200 transition-colors flex items-center gap-1 px-2 py-0.5 rounded-md" title="Activer la police OpenDyslexic (mode accessibilité)"><i class="fa-solid fa-universal-access"></i> Accessibilité</button>
-            </div>
-        </div>
-    </div>
+    <!-- NAVBAR UNIFIÉE V3 (5 PILIERS + DRAWER MOBILE) -->
+    <header id="site-navbar" data-root="" data-active="cours"></header>
+    <script src="assets/site-shell.js"></script>
 
-    <!-- MAIN NAVBAR -->
-    <header class="sticky top-0 z-50 glass-panel border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-            
-            <!-- Logo & Brand -->
-            <a href="https://www.profpro-mathsciences.fr/" class="flex items-center gap-3 group shrink-0" title="Accueil Maths & Sciences">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-square-root-variable"></i>
-                </div>
-                <div>
-                    <div class="font-heading text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
-                        Maths &amp; Sciences
-                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-md border border-indigo-200 dark:border-indigo-800">Pro &amp; Sup</span>
-                    </div>
-                    <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wider uppercase -mt-0.5">
-                        Lycée Professionnel • BTS • CS • FCIL
-                    </div>
-                </div>
-            </a>
-
-            <!-- Search Trigger Button (Desktop Spotlight) -->
-            <button onclick="openSpotlightSearch()" class="hidden md:flex items-center gap-3 px-4 py-2.5 bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 rounded-2xl border border-slate-200 dark:border-slate-700/60 transition-all text-xs font-medium w-72 justify-between shadow-inner">
-                <span class="flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-indigo-500"></i> Rechercher un cours, TP, formule...</span>
-                <kbd class="px-2 py-0.5 text-[10px] font-bold bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 text-slate-400">Ctrl K</kbd>
-            </button>
-
-            <!-- Nav Actions & Tools Hub -->
-            <div class="flex items-center gap-2">
-                <!-- Outils Rapides Dropdown / Modal Triggers -->
-                <button onclick="openFormulaireModal()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 text-xs font-bold transition-colors flex items-center gap-1.5 border border-slate-200 dark:border-slate-700" title="Formulaire Officiel Maths-Sciences & Mémo Examens">
-                    <i class="fa-solid fa-book-open text-indigo-500"></i>
-                    <span class="hidden lg:inline">Formulaire</span>
-                </button>
-
-                <button onclick="openConverterModal()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 text-xs font-bold transition-colors flex items-center gap-1.5 border border-slate-200 dark:border-slate-700" title="Convertisseur d'unités industrielles & scientifiques">
-                    <i class="fa-solid fa-arrow-right-arrow-left text-purple-500"></i>
-                    <span class="hidden lg:inline">Convertisseur</span>
-                </button>
-
-                <button onclick="openPeriodicTableModal()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-200 hover:text-teal-600 dark:hover:text-teal-400 text-xs font-bold transition-colors flex items-center gap-1.5 border border-slate-200 dark:border-slate-700" title="Tableau Périodique IUPAC 118 éléments & masse molaire">
-                    <i class="fa-solid fa-table-cells text-teal-500"></i>
-                    <span class="hidden lg:inline">Tableau Périodique</span>
-                </button>
-
-                <button onclick="openGradeSimulatorModal()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 text-xs font-bold transition-colors flex items-center gap-1.5 border border-slate-200 dark:border-slate-700" title="Simulateur CCF CAP/Bac Pro/BTS & Grille C1-C5">
-                    <i class="fa-solid fa-chart-line text-emerald-500"></i>
-                    <span class="hidden lg:inline">Simulateur CCF</span>
-                </button>
-
-                <!-- Dark / Light Theme Switcher -->
-                                <!-- Bouton Boutique Fascicules -->
-                <a href="#fascicules" class="px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-extrabold text-xs transition-all flex items-center gap-1.5 border border-amber-500/30 shadow-sm">
-                    <i class="fa-solid fa-book-bookmark text-amber-500"></i>
-                    <span class="hidden sm:inline">Fascicules Annuels (PDF)</span>
-                </a>
-
-                <button onclick="toggleTheme()" id="theme-toggle-btn" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors border border-slate-200 dark:border-slate-700" title="Basculer le thème (Sombre/Clair)">
-                    <i class="fa-solid fa-moon dark:hidden"></i>
-                    <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
-                </button>
-
-                <!-- Mobile Search Icon Button -->
-                <button onclick="openSpotlightSearch()" class="md:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center" title="Recherche rapide">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- HERO SECTION WITH INTERACTIVE 60 FPS PARTICLES CANVAS -->
-    <section class="relative overflow-hidden hero-mesh border-b border-slate-200 dark:border-slate-800 py-12 md:py-16">
+    <!-- HERO V3 : SÉLECTEUR DE PROFIL (ÉLÈVE / ENSEIGNANT) & ACCÈS PERSONNALISÉ -->
+    <section class="relative overflow-hidden hero-mesh border-b border-slate-200 dark:border-slate-800 py-10 md:py-14">
         <!-- Interactive Canvas Background -->
-        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40 dark:opacity-30"></canvas>
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-35 dark:opacity-25"></canvas>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
             <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
-                
-                <div class="space-y-5 text-center lg:text-left max-w-2xl">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-700/60 text-indigo-800 dark:text-indigo-300 text-xs font-extrabold uppercase tracking-wider shadow-sm">
-                        <i class="fa-solid fa-sparkles text-indigo-500"></i> 1 776 Ressources &amp; Simulateurs Virtuels 60 FPS
+
+                <div class="space-y-5 text-center lg:text-left max-w-2xl w-full">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-700/60 text-indigo-800 dark:text-indigo-300 text-xs font-extrabold uppercase tracking-wider shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Rentrée 2026-2027 • 100 % Conforme BO Éducation Nationale
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight leading-[1.1]">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight leading-[1.1]">
                         Excellence en <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400">Maths &amp; Sciences</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-                        L'écosystème interactif de référence pour maîtriser les programmes officiels de <strong>3ème Prépa-Métiers</strong>, du <strong>CAP</strong>, du <strong>Bac Professionnel</strong> (2nde, 1ère, Terminale) et du <strong>Post-Bac</strong> (BTS ELT, BTS CRI, CS, FCIL).
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                        Cours illustrés, 109 TP virtuels 60 FPS, automatismes infinis, flashcards BO et banque de 109 sujets CCF pour la <strong>3PM</strong>, le <strong>CAP</strong>, le <strong>Bac Pro</strong> (2nde, 1ère, Terminale Grp 1–6) et le <strong>BTS / Post-Bac</strong>.
                     </p>
 
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                        <a href="#formations" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-cubes-stacked"></i> Explorer les 25 Formations
-                        </a>
-                        <a href="automatismes.html" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-extrabold text-sm shadow-lg shadow-amber-500/25 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-bolt"></i> Automatismes Infinis
-                        </a>
-                        <a href="banque-ccf.html" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-award"></i> Banque CCF &amp; Co-int.
-                        </a>
-                        <a href="revisions.html" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-sm shadow-lg shadow-purple-600/25 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-brain"></i> Flashcards &amp; Examens Blancs
-                        </a>
-                        <button onclick="openSpotlightSearch()" class="px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm border border-slate-200 dark:border-slate-800 shadow-sm transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-magnifying-glass text-indigo-500"></i> Recherche (Ctrl+K)
-                        </button>
+                    <!-- SÉLECTEUR DE PROFIL ÉLÈVE / ENSEIGNANT -->
+                    <div class="p-4 sm:p-5 rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-lg backdrop-blur-md space-y-4 text-left">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="inline-flex p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 gap-1">
+                                <button type="button" id="hero-role-student" onclick="setHeroRole('student')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all">
+                                    <i class="fa-solid fa-user-graduate mr-1.5"></i> Je suis Élève
+                                </button>
+                                <button type="button" id="hero-role-teacher" onclick="setHeroRole('teacher')" class="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                                    <i class="fa-solid fa-chalkboard-user mr-1.5"></i> Je suis Enseignant
+                                </button>
+                            </div>
+                            <button type="button" onclick="openSpotlightSearch()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass text-indigo-500"></i> Chercher une notion
+                            </button>
+                        </div>
+
+                        <!-- PANNEAU ÉLÈVE : CHOIX NIVEAU MÉMORISÉ -->
+                        <div id="hero-panel-student" class="space-y-3">
+                            <div id="hero-level-picker" class="space-y-2">
+                                <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Choisis ta classe pour mémoriser ton accès direct :</div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" onclick="selectMyLevel('3pm')" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-600 hover:text-white text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-extrabold transition-colors">3ème PM</button>
+                                    <button type="button" onclick="selectMyLevel('cap')" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-600 hover:text-white text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-extrabold transition-colors">CAP Pro</button>
+                                    <button type="button" onclick="selectMyLevel('seconde')" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-600 hover:text-white text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-extrabold transition-colors">2nde Pro</button>
+                                    <button type="button" onclick="selectMyLevel('premiere')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-600 hover:text-white text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-extrabold transition-colors">1ère Pro</button>
+                                    <button type="button" onclick="selectMyLevel('terminale')" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-600 hover:text-white text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-extrabold transition-colors">Terminale Pro</button>
+                                    <button type="button" onclick="selectMyLevel('postbac')" class="px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-600 hover:text-white text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-xs font-extrabold transition-colors">BTS / Post-Bac</button>
+                                </div>
+                            </div>
+                            <div id="hero-my-level-card" class="hidden p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 space-y-2.5"></div>
+                        </div>
+
+                        <!-- PANNEAU ENSEIGNANT : ACCÈS DIRECTS PROFS -->
+                        <div id="hero-panel-teacher" class="hidden space-y-2.5">
+                            <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Accès rapides Enseignants PLP, Contractuels &amp; Formateurs :</div>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="prof.html" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-compass"></i> Hub Espace Prof &amp; 11 Progressions
+                                </a>
+                                <a href="banque-ccf.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-file-signature"></i> Banque CCF (109 sujets)
+                                </a>
+                                <a href="automatismes.html?mode=project" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-display"></i> Vidéoprojeter Automatismes
+                                </a>
+                                <a href="#fascicules" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5 transition-opacity hover:opacity-90">
+                                    <i class="fa-solid fa-book-open text-amber-400 dark:text-amber-600"></i> Fascicules PDF
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- KEY METRICS DASHBOARD -->
                 <div class="grid grid-cols-2 gap-4 w-full sm:w-auto shrink-0">
-                    <div class="p-5 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 backdrop-blur-xl shadow-lg space-y-1">
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap"></i> Formations</span>
+                    <div class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 backdrop-blur-xl shadow-lg space-y-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap"></i> Classes Pro</span>
                         <div class="text-3xl font-extrabold font-heading text-slate-900 dark:text-white" id="stat-formations">25</div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">De 3PM à Bac+2</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">6 Niveaux BO (3PM→BTS)</p>
                     </div>
 
-                    <div class="p-5 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 backdrop-blur-xl shadow-lg space-y-1">
+                    <div class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 backdrop-blur-xl shadow-lg space-y-1">
                         <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-1.5"><i class="fa-solid fa-layer-group"></i> Modules</span>
                         <div class="text-3xl font-extrabold font-heading text-slate-900 dark:text-white" id="stat-modules">1 776</div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">100% Interactifs</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">100 % Conformes BO</p>
                     </div>
 
-                    <div class="p-5 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 backdrop-blur-xl shadow-lg space-y-1">
+                    <div class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 backdrop-blur-xl shadow-lg space-y-1">
                         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-laptop-code"></i> TP 60 FPS</span>
-                        <div class="text-3xl font-extrabold font-heading text-slate-900 dark:text-white">100+</div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Bancs d'essai virtuels</p>
+                        <div class="text-3xl font-extrabold font-heading text-slate-900 dark:text-white">109</div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">100 % Interactifs</p>
                     </div>
 
-                    <div class="p-5 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 backdrop-blur-xl shadow-lg space-y-1">
+                    <div class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 backdrop-blur-xl shadow-lg space-y-1">
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-wifi"></i> Offline PWA</span>
-                        <div class="text-3xl font-extrabold font-heading text-slate-900 dark:text-white">100%</div>
+                        <div class="text-3xl font-extrabold font-heading text-slate-900 dark:text-white">100 %</div>
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Accessible sans WiFi</p>
                     </div>
                 </div>
@@ -406,67 +354,273 @@
             <div id="progress-recent-pills" class="flex flex-wrap gap-2"></div>
         </section>
 
-        <!-- Header Section & Filters -->
-        <div class="space-y-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <!-- DOUBLE VUE V3 : 6 NIVEAUX NATIONAUX BO (DÉFAUT) + ONGLET 1-CLIC 25 CLASSES PAR SPÉCIALITÉ -->
+        <div id="classes-pro" class="space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                 <div>
-                    <h2 class="text-3xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
                         <i class="fa-solid fa-shapes text-indigo-600 dark:text-indigo-400"></i>
-                        Formations &amp; Programmes Officiels
+                        Programmes &amp; Parcours Officiels BO
                     </h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">Sélectionnez votre classe ou filière pour accéder directement aux cours, automatismes, TD et TP interactifs.</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">Accédez directement aux 6 portails nationaux (partageables sur Pronote) ou basculez vers les 25 classes par spécialité.</p>
                 </div>
-                
-                <!-- Quick Search Input in Section -->
-                <div class="relative w-full md:w-80">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input type="text" id="inline-search-input" oninput="handleInlineSearch(this.value)" placeholder="Filtrer par nom de classe..." class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl pl-11 pr-4 py-2.5 text-xs font-medium focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-500 shadow-sm">
+
+                <!-- ONGLETS DOUBLE VUE -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm gap-1 self-start">
+                    <button type="button" id="tab-view-niveaux" onclick="switchCatalogView('niveaux')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i> 6 Niveaux Nationaux BO
+                    </button>
+                    <button type="button" id="tab-view-classes" onclick="switchCatalogView('classes')" class="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                        <i class="fa-solid fa-table-cells-large mr-1.5"></i> Par Spécialité (25 Classes)
+                    </button>
                 </div>
             </div>
 
-            <!-- LEVEL FILTER PILLS -->
-            <div class="space-y-2">
-                <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Filtrer par Niveau</span>
-                <div class="flex flex-wrap gap-2" id="level-filters">
-                    <button onclick="filterByLevel('all')" class="filter-pill active px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="all">Toutes (25)</button>
-                    <button onclick="filterByLevel('3eme')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="3eme">3ème Prépa-Métiers</button>
-                    <button onclick="filterByLevel('cap')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="cap">CAP (RICS)</button>
-                    <button onclick="filterByLevel('seconde')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="seconde">Seconde Bac Pro</button>
-                    <button onclick="filterByLevel('premiere')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="premiere">Première Bac Pro</button>
-                    <button onclick="filterByLevel('terminale')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="terminale">Terminale Bac Pro</button>
-                    <button onclick="filterByLevel('postbac')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="postbac">CS &amp; FCIL</button>
-                    <button onclick="filterByLevel('bts')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="bts">BTS (ELT, CRI)</button>
+            <!-- VUE 1 (PAR DÉFAUT) : LES 6 GRANDS NIVEAUX NATIONAUX BO -->
+            <div id="view-niveaux" class="space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- 3ème Prépa-Métiers -->
+                    <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold uppercase">Cycle 4 • DNB Pro</span>
+                                <span data-lvl-progress="3pm" class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">24 séquences</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors">3ème Prépa-Métiers</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">16 séquences Maths + 8 séquences Physique-Chimie, 24 sujets Brevet DNB Série Pro et TP interactifs.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                                <a href="ressources/3pm/progression_maths.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600">Prog. Maths</a>
+                                <a href="ressources/3pm/progression_sciences.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600">Prog. Sciences</a>
+                                <a href="automatismes.html?level=3pm" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">⚡ Automatismes</a>
+                            </div>
+                        </div>
+                        <a href="3eme-prepa-metiers.html" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-between transition-colors shadow-sm">
+                            <span>Ouvrir le portail 3ème PM</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </article>
+
+                    <!-- CAP -->
+                    <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[11px] font-extrabold uppercase">Cycle 2 ans • CCF</span>
+                                <span data-lvl-progress="cap" class="text-[11px] font-extrabold text-amber-600 dark:text-amber-400">21 séquences</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-amber-600 transition-colors">CAP (Toutes Spécialités)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Programme officiel CAP (RICS &amp; toutes filières) : cours illustrés, sécurité SGH, TP 60 FPS et sujets CCF C1–C5.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                                <a href="ressources/cap/progression_maths.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600">Prog. Maths</a>
+                                <a href="ressources/cap/progression_sciences.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600">Prog. Sciences</a>
+                                <a href="automatismes.html?level=cap" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">⚡ Automatismes</a>
+                            </div>
+                        </div>
+                        <a href="cap-maths-sciences.html" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-between transition-colors shadow-sm">
+                            <span>Ouvrir le portail CAP</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </article>
+
+                    <!-- Seconde Pro -->
+                    <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[11px] font-extrabold uppercase">Familles de Métiers</span>
+                                <span data-lvl-progress="seconde" class="text-[11px] font-extrabold text-sky-600 dark:text-sky-400">13 séquences</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-sky-600 transition-colors">Seconde Bac Pro</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Tronc commun Seconde Pro (MTNE, PMIA, MVM, REMI, MP3D) : fonctions, trigonométrie, circuits CC, forces &amp; optique.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                                <a href="ressources/seconde/progression_maths.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600">Prog. Maths</a>
+                                <a href="ressources/seconde/progression_sciences.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600">Prog. Sciences</a>
+                                <a href="automatismes.html?level=seconde" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">⚡ Automatismes</a>
+                            </div>
+                        </div>
+                        <a href="seconde-bac-pro.html" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold flex items-center justify-between transition-colors shadow-sm">
+                            <span>Ouvrir le portail 2nde Pro</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </article>
+
+                    <!-- Première Pro -->
+                    <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold uppercase">Cycle Terminal • Grp A/B/C</span>
+                                <span data-lvl-progress="premiere" class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">13 séquences</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-indigo-600 transition-colors">Première Bac Pro</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Second degré, dérivation, suites, probabilités, énergie mécanique, sinusoïdal et chimie des solutions.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                                <a href="ressources/premiere/progression_maths.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600">Prog. Maths</a>
+                                <a href="ressources/premiere/progression_sciences.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600">Prog. Sciences</a>
+                                <a href="automatismes.html?level=premiere" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">⚡ Automatismes</a>
+                            </div>
+                        </div>
+                        <a href="premiere-bac-pro.html" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center justify-between transition-colors shadow-sm">
+                            <span>Ouvrir le portail 1ère Pro</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </article>
+
+                    <!-- Terminale Pro -->
+                    <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold uppercase">Bac Pro • Grp 1 à 6</span>
+                                <span data-lvl-progress="terminale" class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400">17 séquences</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-rose-600 transition-colors">Terminale Bac Pro</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Cours illustrés SVG, 8 bancs TP 60 FPS (triphasé, titrage pH, RE2020, fibre optique) et sujets Bac Pro 20 pts.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                                <a href="ressources/terminale/progression_maths.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600">Prog. Maths</a>
+                                <a href="ressources/terminale/progression_sciences.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600">Groupements 1–6</a>
+                                <a href="automatismes.html?level=terminale" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">⚡ Automatismes</a>
+                            </div>
+                        </div>
+                        <a href="terminale-bac-pro.html" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center justify-between transition-colors shadow-sm">
+                            <span>Ouvrir le portail Terminale</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </article>
+
+                    <!-- BTS / Post-Bac -->
+                    <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-[11px] font-extrabold uppercase">Supérieur • Bac+1/+2</span>
+                                <span data-lvl-progress="postbac" class="text-[11px] font-extrabold text-purple-600 dark:text-purple-400">22 séquences</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-purple-600 transition-colors">BTS, CS &amp; FCIL (Post-Bac)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">BTS ELT, BTS CRI, Certificats de Spécialité (CSTA, CSTT, CSMIOP) et FCIL Mobilité : 22 TP ingénieur &amp; TD corrigés.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                                <a href="ressources/postbac/progression_postbac.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-purple-600">Prog. Post-Bac</a>
+                                <a href="automatismes.html?level=postbac" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">⚡ Automatismes BTS</a>
+                            </div>
+                        </div>
+                        <a href="bts-postbac.html" class="w-full py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold flex items-center justify-between transition-colors shadow-sm">
+                            <span>Ouvrir le portail BTS / Sup</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </article>
+                </div>
+
+                <!-- PONT 1-CLIC VERS LES 25 CLASSES PAR SPÉCIALITÉ -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-industry text-indigo-500 mr-1.5"></i>
+                        Vous cherchez une classe industrielle précise (<strong>MELEC, MVM, MMEV, TCI, MP3D, RICS, CSTA, CSTT, FCIL, BTS ELT, BTS CRI</strong>) ?
+                    </div>
+                    <button type="button" onclick="switchCatalogView('classes')" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-600 hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-extrabold text-indigo-600 dark:text-indigo-300 transition-colors shrink-0">
+                        Afficher les 25 classes par spécialité →
+                    </button>
                 </div>
             </div>
 
-            <!-- FILIERE FILTER PILLS -->
-            <div class="space-y-2">
-                <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Filtrer par Spécialité / Métier</span>
-                <div class="flex flex-wrap gap-2" id="filiere-filters">
-                    <button onclick="filterByFiliere('all')" class="filter-pill active px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="all">Toutes</button>
-                    <button onclick="filterByFiliere('maintenance')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="maintenance"><i class="fa-solid fa-wrench mr-1 text-indigo-500"></i> Maintenance (MVM, MMEV, CSTA, FCIL)</button>
-                    <button onclick="filterByFiliere('chaudronnerie')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="chaudronnerie"><i class="fa-solid fa-fire mr-1 text-orange-500"></i> Chaudronnerie &amp; Tuyauterie (RICS, TCI, CSTT)</button>
-                    <button onclick="filterByFiliere('electrique')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="electrique"><i class="fa-solid fa-bolt mr-1 text-yellow-500"></i> Électrotechnique (MTNE, MELEC, BTS ELT)</button>
-                    <button onclick="filterByFiliere('modelisation')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="modelisation"><i class="fa-solid fa-cube mr-1 text-sky-500"></i> Modélisation 3D (MP3D, BTS CRI)</button>
-                    <button onclick="filterByFiliere('mecanique')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="mecanique"><i class="fa-solid fa-gears mr-1 text-emerald-500"></i> Mécanique &amp; Usinage (REMI)</button>
+            <!-- VUE 2 (1-CLIC) : PAR SPÉCIALITÉ / MES 25 CLASSES -->
+            <div id="view-classes" class="hidden space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                        Filtrez parmi les <strong>25 classes industrielles &amp; technologiques</strong> pour ouvrir leur fiche détaillée :
+                    </div>
+                    <div class="relative w-full md:w-80">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="inline-search-input" oninput="handleInlineSearch(this.value)" placeholder="Filtrer par nom de classe (ex: MELEC, MVM)..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl pl-11 pr-4 py-2 text-xs font-medium focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <!-- LEVEL FILTER PILLS -->
+                <div class="space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Filtrer par Niveau</span>
+                    <div class="flex flex-wrap gap-2" id="level-filters">
+                        <button onclick="filterByLevel('all')" class="filter-pill active px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="all">Toutes (25)</button>
+                        <button onclick="filterByLevel('3eme')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="3eme">3ème Prépa-Métiers</button>
+                        <button onclick="filterByLevel('cap')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="cap">CAP (RICS)</button>
+                        <button onclick="filterByLevel('seconde')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="seconde">Seconde Bac Pro</button>
+                        <button onclick="filterByLevel('premiere')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="premiere">Première Bac Pro</button>
+                        <button onclick="filterByLevel('terminale')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="terminale">Terminale Bac Pro</button>
+                        <button onclick="filterByLevel('postbac')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="postbac">CS &amp; FCIL</button>
+                        <button onclick="filterByLevel('bts')" class="filter-pill px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-all" data-level="bts">BTS (ELT, CRI)</button>
+                    </div>
+                </div>
+
+                <!-- FILIERE FILTER PILLS -->
+                <div class="space-y-2">
+                    <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Filtrer par Spécialité / Métier</span>
+                    <div class="flex flex-wrap gap-2" id="filiere-filters">
+                        <button onclick="filterByFiliere('all')" class="filter-pill active px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="all">Toutes</button>
+                        <button onclick="filterByFiliere('maintenance')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="maintenance"><i class="fa-solid fa-wrench mr-1 text-indigo-500"></i> Maintenance (MVM, MMEV, CSTA, FCIL)</button>
+                        <button onclick="filterByFiliere('chaudronnerie')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="chaudronnerie"><i class="fa-solid fa-fire mr-1 text-orange-500"></i> Chaudronnerie &amp; Tuyauterie (RICS, TCI, CSTT)</button>
+                        <button onclick="filterByFiliere('electrique')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="electrique"><i class="fa-solid fa-bolt mr-1 text-yellow-500"></i> Électrotechnique (MTNE, MELEC, BTS ELT)</button>
+                        <button onclick="filterByFiliere('modelisation')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="modelisation"><i class="fa-solid fa-cube mr-1 text-sky-500"></i> Modélisation 3D (MP3D, BTS CRI)</button>
+                        <button onclick="filterByFiliere('mecanique')" class="filter-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 transition-all" data-filiere="mecanique"><i class="fa-solid fa-gears mr-1 text-emerald-500"></i> Mécanique &amp; Usinage (REMI)</button>
+                    </div>
+                </div>
+
+                <!-- FORMATIONS GRID CONTAINER -->
+                <div id="classes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Dynamically populated by JS from data/formations.json -->
+                </div>
+
+                <!-- EMPTY SEARCH STATE (HIDDEN BY DEFAULT) -->
+                <div id="empty-state" class="hidden text-center py-16 space-y-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8">
+                    <div class="w-16 h-16 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 rounded-full flex items-center justify-center mx-auto text-2xl">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading text-slate-800 dark:text-slate-200">Aucune formation trouvée</h3>
+                    <p class="text-xs text-slate-500 max-w-sm mx-auto font-medium">Essayez d'ajuster vos filtres de recherche ou réinitialisez les filtres.</p>
+                    <button onclick="resetFilters()" class="px-5 py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-xs hover:bg-indigo-700 shadow-md">Réinitialiser tous les filtres</button>
                 </div>
             </div>
         </div>
 
-        <!-- FORMATIONS GRID CONTAINER -->
-        <div id="classes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            <!-- Dynamically populated by JS from data/formations.json -->
-        </div>
-
-        <!-- EMPTY SEARCH STATE (HIDDEN BY DEFAULT) -->
-        <div id="empty-state" class="hidden text-center py-16 space-y-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8">
-            <div class="w-16 h-16 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 rounded-full flex items-center justify-center mx-auto text-2xl">
-                <i class="fa-solid fa-folder-open"></i>
+        <!-- 4 PÔLES INTERACTIFS PHARES -->
+        <section class="pt-4 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Écosystème Interactif 100 % Gratuit</span>
+                    <h2 class="text-2xl font-extrabold font-heading text-slate-900 dark:text-white mt-0.5">4 Pôles Phares pour Pratiquer &amp; Réussir</h2>
+                </div>
             </div>
-            <h3 class="text-xl font-bold font-heading text-slate-800 dark:text-slate-200">Aucune formation trouvée</h3>
-            <p class="text-xs text-slate-500 max-w-sm mx-auto font-medium">Essayez d'ajuster vos filtres de recherche ou réinitialisez les filtres.</p>
-            <button onclick="resetFilters()" class="px-5 py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-xs hover:bg-indigo-700 shadow-md">Réinitialiser tous les filtres</button>
-        </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="./labo/index.html" class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group">
+                    <div class="space-y-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-flask-vial"></i></div>
+                        <h3 class="text-base font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-emerald-600">Labo Virtuel (109 TP)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Simulations 60 FPS, matériel CCF, sécurité SGH/CLP et 8 calculateurs de laboratoire.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">Ouvrir le Labo →</span>
+                </a>
+
+                <a href="automatismes.html" class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group">
+                    <div class="space-y-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-bolt"></i></div>
+                        <h3 class="text-base font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-amber-600">Automatismes (24 thèmes)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Générateur infini BO (3PM → BTS), Mode Mixte Examen chrono et vidéoprojection TBI.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400">Lancer un rituel →</span>
+                </a>
+
+                <a href="revisions.html" class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group">
+                    <div class="space-y-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="text-base font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-indigo-600">Flashcards &amp; Examens Blancs</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">108 Flashcards de formules &amp; unités SI + 5 Examens Blancs notés sur /20 (DNB → BTS).</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">Réviser maintenant →</span>
+                </a>
+
+                <a href="prof.html" class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group">
+                    <div class="space-y-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h3 class="text-base font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-purple-600">Espace Prof &amp; Banque CCF</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">11 progressions BO, 109 sujets CCF avec grilles C1–C5 et 24 situations de co-intervention.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-purple-600 dark:text-purple-400">Accéder à l'Espace Prof →</span>
+                </a>
+            </div>
+        </section>
 
     </main>
 
@@ -520,62 +674,17 @@
         </div>
     </section>
 
-    <!-- TRANSVERSAL TOOLS & REPOSITORIES SECTION -->
-    <section class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-2xl font-bold font-heading text-slate-900 dark:text-white flex items-center gap-2.5">
-                        <i class="fa-solid fa-toolbox text-indigo-600"></i>
-                        Hub Pédagogique &amp; Outils Transversaux
-                    </h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Accès direct aux référentiels officiels, simulateurs interactifs et guides techniques.</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <a href="ressources/terminale/progression_sciences.html" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500 dark:hover:border-indigo-500 transition-all card-glow flex flex-col justify-between group">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-boxes-stacked"></i>
-                        </div>
-                        <h3 class="text-lg font-bold font-heading text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Groupements 1 à 6 Terminale Bac Pro</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Répartition officielle des spécialités et modules du programme de Physique-Chimie.</p>
-                    </div>
-                    <div class="pt-4 text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">Consulter les groupements <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i></div>
-                </a>
-
-                <a href="ressources/postbac/progression_postbac.html" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500 dark:hover:border-indigo-500 transition-all card-glow flex flex-col justify-between group">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </div>
-                        <h3 class="text-lg font-bold font-heading text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Repères de Progression Post-Bac</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Cartographie complète des BTS Électrotechnique, BTS CRI, CS et FCIL Mobilité.</p>
-                    </div>
-                    <div class="pt-4 text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">Consulter le Post-Bac <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i></div>
-                </a>
-
-                <a href="./labo/index.html" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500 dark:hover:border-indigo-500 transition-all card-glow flex flex-col justify-between group">
-                    <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-flask-vial"></i>
-                        </div>
-                        <h3 class="text-lg font-bold font-heading text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Labo Virtuel Maths &amp; Sciences (108 TP)</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">Guide d'utilisation interactif du matériel de laboratoire, oscilloscope, bancs de mesure et 108 TP virtuels.</p>
-                    </div>
-                    <div class="pt-4 text-xs font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">Ouvrir le Labo <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i></div>
-                </a>
-            </div>
-
+    <!-- TRANSVERSAL TOOLS & 11 PROGRESSIONS BO -->
+    <section class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
             <!-- ACCÈS DIRECT AUX 11 REPÈRES DE PROGRESSION OFFICIELS (3PM -> POST-BAC) -->
             <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 class="text-base font-bold font-heading text-slate-900 dark:text-white flex items-center gap-2">
+                    <h2 class="text-lg font-extrabold font-heading text-slate-900 dark:text-white flex items-center gap-2">
                         <i class="fa-solid fa-map-location-dot text-indigo-500"></i>
-                        Tous les Repères de Progression Officiels (11 programmes complets)
-                    </h3>
-                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Conformité BO Éducation Nationale &amp; Supérieur</span>
+                        Tous les Repères de Progression Officiels (11 programmes BO)
+                    </h2>
+                    <a href="prof.html#progressions" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">Voir tout l'Espace Prof →</a>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
                     <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2">
@@ -857,6 +966,52 @@
         </div>
     </section>
 
+    <!-- APERÇU MAGAZINE & GUIDES LYCÉE PRO (3 DOSSIERS PHARES + LIEN VERS LES 44 ARTICLES) -->
+    <section id="magazine-preview" class="py-14 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Magazine &amp; Guides Voie Pro</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 dark:text-white mt-0.5 flex items-center gap-2.5">
+                        <i class="fa-solid fa-newspaper text-sky-500"></i> Dossiers Phares pour Réussir en LP &amp; BTS
+                    </h2>
+                </div>
+                <a href="actualites/index.html" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition-colors inline-flex items-center gap-1.5 self-start shadow-sm">
+                    Explorer les 44 guides &amp; dossiers <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <a href="actualites/9-decryptage-controle-en-cours-formation-ccf.html" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group">
+                    <div class="space-y-2.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-extrabold uppercase">Examens &amp; CCF</span>
+                        <h3 class="text-base font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-indigo-600">Décryptage complet du CCF en CAP et Bac Pro</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Comment se déroulent les 2 situations d'évaluation, les appels examinateur et la notation par compétences C1–C5.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">Lire le dossier →</span>
+                </a>
+
+                <a href="actualites/15-organisation-revisions-maths-sciences.html" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group">
+                    <div class="space-y-2.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold uppercase">Méthode Élève</span>
+                        <h3 class="text-base font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-emerald-600">Organiser ses révisions de Maths-Sciences efficacement</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Planning par compétences, rituels d'automatismes quotidiens et entraînement sur sujets corrigés avant le diplôme.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">Lire le dossier →</span>
+                </a>
+
+                <a href="actualites/14-co-intervention-maths-sciences.html" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group">
+                    <div class="space-y-2.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-[10px] font-extrabold uppercase">Pédagogie &amp; Métiers</span>
+                        <h3 class="text-base font-extrabold font-heading text-slate-900 dark:text-white group-hover:text-purple-600">La Co-intervention Maths-Sciences &amp; Atelier</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Donner du sens aux formules en reliant directement les notions de cours aux gestes professionnels en atelier.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-purple-600 dark:text-purple-400">Lire le dossier →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- MODALE P31 : FEUILLETAGE EXTRAIT GRATUIT FASCICULES PDF -->
     <div id="fascicule-preview-modal" onclick="if(event.target===this) closeFasciculePreview()" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[95] flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col overflow-hidden">
@@ -912,16 +1067,18 @@
             </div>
 
             <!-- Accès direct SEO par niveau & hubs (maillage interne complet) -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 border-b border-slate-800 pb-6 text-[11px]">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 border-b border-slate-800 pb-6 text-[11px]">
                 <a href="3eme-prepa-metiers.html" class="hover:text-white transition-colors">→ 3ème Prépa-Métiers</a>
                 <a href="cap-maths-sciences.html" class="hover:text-white transition-colors">→ CAP Maths-Sciences</a>
                 <a href="seconde-bac-pro.html" class="hover:text-white transition-colors">→ Seconde Bac Pro</a>
                 <a href="premiere-bac-pro.html" class="hover:text-white transition-colors">→ Première Bac Pro</a>
                 <a href="terminale-bac-pro.html" class="hover:text-white transition-colors">→ Terminale Bac Pro</a>
                 <a href="bts-postbac.html" class="hover:text-white transition-colors">→ BTS, CS &amp; FCIL</a>
-                <a href="automatismes.html" class="hover:text-amber-300 transition-colors font-semibold">→ Automatismes Infinis</a>
-                <a href="banque-ccf.html" class="hover:text-emerald-300 transition-colors font-semibold">→ Banque CCF &amp; Co-int.</a>
-                <a href="labo/index.html" class="hover:text-sky-300 transition-colors font-semibold">→ Labo Virtuel (108 TP)</a>
+                <a href="prof.html" class="hover:text-purple-300 transition-colors font-semibold">→ Espace Enseignants</a>
+                <a href="automatismes.html" class="hover:text-amber-300 transition-colors font-semibold">→ Automatismes (24)</a>
+                <a href="revisions.html" class="hover:text-indigo-300 transition-colors font-semibold">→ Flashcards &amp; Examens</a>
+                <a href="banque-ccf.html" class="hover:text-emerald-300 transition-colors font-semibold">→ Banque CCF (109)</a>
+                <a href="labo/index.html" class="hover:text-sky-300 transition-colors font-semibold">→ Labo Virtuel (109 TP)</a>
                 <a href="actualites/index.html" class="hover:text-indigo-300 transition-colors font-semibold">→ Magazine &amp; Guides (44)</a>
             </div>
 
@@ -1956,6 +2113,110 @@
             cta.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Commander (${item.price}) sur Payhip →`;
         }
 
+        // 12b. ARCHITECTURE V3 : DOUBLE VUE 6 NIVEAUX / 25 CLASSES + PROFIL MÉMORISÉ HERO
+        const V3_LEVEL_META = {
+            '3pm': { label: '3ème Prépa-Métiers (DNB Pro)', portal: '3eme-prepa-metiers.html', auto: 'automatismes.html?level=3pm', exam: 'revisions.html?exam=dnb', examLbl: 'Brevet Blanc (/20)' },
+            'cap': { label: 'CAP (Toutes Spécialités)', portal: 'cap-maths-sciences.html', auto: 'automatismes.html?level=cap', exam: 'revisions.html?exam=cap', examLbl: 'Examen Blanc CAP' },
+            'seconde': { label: 'Seconde Bac Pro', portal: 'seconde-bac-pro.html', auto: 'automatismes.html?level=seconde', exam: 'revisions.html', examLbl: 'Flashcards BO' },
+            'premiere': { label: 'Première Bac Pro', portal: 'premiere-bac-pro.html', auto: 'automatismes.html?level=premiere', exam: 'revisions.html', examLbl: 'Flashcards BO' },
+            'terminale': { label: 'Terminale Bac Pro (Grp 1–6)', portal: 'terminale-bac-pro.html', auto: 'automatismes.html?level=terminale', exam: 'revisions.html?exam=bac-maths', examLbl: 'Bac Blanc (/20)' },
+            'postbac': { label: 'BTS, CS & FCIL (Post-Bac)', portal: 'bts-postbac.html', auto: 'automatismes.html?level=postbac', exam: 'revisions.html?exam=bts', examLbl: 'Examen Blanc BTS' }
+        };
+
+        function switchCatalogView(view) {
+            const isClasses = view === 'classes';
+            const vNiv = document.getElementById('view-niveaux');
+            const vCls = document.getElementById('view-classes');
+            const tNiv = document.getElementById('tab-view-niveaux');
+            const tCls = document.getElementById('tab-view-classes');
+            if (vNiv) vNiv.classList.toggle('hidden', isClasses);
+            if (vCls) vCls.classList.toggle('hidden', !isClasses);
+            if (tNiv) tNiv.className = !isClasses
+                ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all'
+                : 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+            if (tCls) tCls.className = isClasses
+                ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all'
+                : 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+        }
+
+        function setHeroRole(role) {
+            const isTeacher = role === 'teacher';
+            try { localStorage.setItem('profpro_role', isTeacher ? 'teacher' : 'student'); } catch (_) {}
+            const bStu = document.getElementById('hero-role-student');
+            const bTea = document.getElementById('hero-role-teacher');
+            const pStu = document.getElementById('hero-panel-student');
+            const pTea = document.getElementById('hero-panel-teacher');
+            if (bStu) bStu.className = !isTeacher
+                ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all'
+                : 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+            if (bTea) bTea.className = isTeacher
+                ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-purple-600 text-white shadow-sm transition-all'
+                : 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+            if (pStu) pStu.classList.toggle('hidden', isTeacher);
+            if (pTea) pTea.classList.toggle('hidden', !isTeacher);
+        }
+
+        function selectMyLevel(lvl) {
+            if (!V3_LEVEL_META[lvl]) return;
+            try { localStorage.setItem('profpro_my_level', lvl); } catch (_) {}
+            renderHeroMyLevel();
+        }
+
+        function clearMyLevel() {
+            try { localStorage.removeItem('profpro_my_level'); } catch (_) {}
+            renderHeroMyLevel();
+        }
+
+        function renderHeroMyLevel() {
+            let lvl = '';
+            try { lvl = localStorage.getItem('profpro_my_level') || ''; } catch (_) {}
+            const picker = document.getElementById('hero-level-picker');
+            const card = document.getElementById('hero-my-level-card');
+            if (!picker || !card) return;
+            const meta = V3_LEVEL_META[lvl];
+            if (!meta) {
+                picker.classList.remove('hidden');
+                card.classList.add('hidden');
+                return;
+            }
+            picker.classList.add('hidden');
+            card.classList.remove('hidden');
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-extrabold text-indigo-800 dark:text-indigo-200">
+                        <i class="fa-solid fa-star text-amber-500 mr-1"></i> Mon Espace : ${meta.label}
+                    </div>
+                    <button type="button" onclick="clearMyLevel()" class="text-[11px] font-bold text-slate-500 hover:text-indigo-600 underline">Changer</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="${meta.portal}" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open"></i> Ouvrir mes cours →
+                    </a>
+                    <a href="${meta.auto}" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1">
+                        <i class="fa-solid fa-bolt"></i> Automatismes
+                    </a>
+                    <a href="${meta.exam}" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1">
+                        <i class="fa-solid fa-stopwatch text-emerald-500"></i> ${meta.examLbl}
+                    </a>
+                    <a href="labo/index.html" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1">
+                        <i class="fa-solid fa-flask text-emerald-500"></i> Labo TP
+                    </a>
+                </div>`;
+        }
+
+        function hydrateLevelCardsProgress() {
+            const completed = loadStudentProgress().completed || {};
+            const keys = Object.keys(completed);
+            if (!keys.length) return;
+            ['3pm', 'cap', 'seconde', 'premiere', 'terminale', 'postbac'].forEach(lvl => {
+                const count = keys.filter(u => u.includes('ressources/' + lvl + '/')).length;
+                if (count > 0) {
+                    const el = document.querySelector('[data-lvl-progress="' + lvl + '"]');
+                    if (el) el.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>' + count + ' validé' + (count > 1 ? 's' : '');
+                }
+            });
+        }
+
         // 13. INITIALISATION
         window.addEventListener('DOMContentLoaded', () => {
             if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -1965,9 +2226,28 @@
                 document.body.classList.add('font-dyslexic');
                 updateDyslexicBtnState(true);
             }
+            try {
+                const savedRole = localStorage.getItem('profpro_role');
+                if (savedRole === 'teacher') setHeroRole('teacher');
+            } catch (_) {}
+            renderHeroMyLevel();
+            hydrateLevelCardsProgress();
+            if (window.location.hash === '#classes-pro') switchCatalogView('classes');
+
+            const params = new URLSearchParams(window.location.search);
+            const reqTool = params.get('tool');
+            if (reqTool === 'periodic') openPeriodicTableModal();
+            else if (reqTool === 'formulaire') openFormulaireModal();
+            else if (reqTool === 'converter') openConverterModal();
+            else if (reqTool === 'ccf') openGradeSimulatorModal();
+            else if (params.get('search') === '1') openSpotlightSearch();
+
             loadFormations();
             renderStudentProgressBanner();
             initHeroCanvas();
+        });
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#classes-pro') switchCatalogView('classes');
         });
         window.addEventListener('pageshow', () => {
             renderStudentProgressBanner();

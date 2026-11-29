@@ -35,42 +35,27 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
+  <!-- NAVBAR UNIFIÉE V3 -->
+  <header id="site-navbar" data-root="" data-active="entrainer"></header>
+  <script src="assets/site-shell.js"></script>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex-1 w-full space-y-6">
+
+    <!-- EN-TÊTE PAGE -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <a href="index.html" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 transition-colors" title="Retour à l'accueil">
-          <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-indigo-600 flex items-center justify-center text-white text-xl shadow-lg">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-indigo-600 flex items-center justify-center text-white text-xl shadow-lg shrink-0">
           <i class="fa-solid fa-brain"></i>
         </div>
         <div>
-          <h1 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <h1 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
             Révisions Express &amp; Examens Blancs
             <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">BO 3PM → BTS</span>
           </h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">108 Flashcards mémorisation active • 5 Examens Blancs chronométrés • Suivi 100 % local</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">108 Flashcards mémorisation active • 5 Examens Blancs chronométrés • Suivi 100 % local</p>
         </div>
       </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
-        <a href="automatismes.html" class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold hover:bg-amber-100 transition-colors">
-          <i class="fa-solid fa-bolt mr-1"></i> Automatismes
-        </a>
-        <a href="banque-ccf.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold hover:bg-indigo-100 transition-colors">
-          <i class="fa-solid fa-file-signature mr-1"></i> Banque CCF
-        </a>
-        <button type="button" onclick="toggleDys()" id="rev-dys-btn" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold" title="Police OpenDyslexic">Aa Dys</button>
-        <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 flex items-center justify-center" title="Mode Clair / Sombre">
-          <i class="fa-solid fa-moon dark:hidden"></i>
-          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
-        </button>
-      </div>
     </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex-1 w-full space-y-6">
 
     <!-- ONGLETS PRINCIPAUX -->
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -546,6 +531,14 @@
       renderCatPills();
       buildDeck();
       renderExamPicker();
+      const params = new URLSearchParams(window.location.search);
+      const reqExam = params.get('exam');
+      if (reqExam && ['dnb', 'cap', 'bac-maths', 'bac-sciences', 'bts'].includes(reqExam)) {
+        switchTab('exam');
+        startExam(reqExam);
+      } else if (window.location.hash === '#exam') {
+        switchTab('exam');
+      }
     });
   </script>
 </body>

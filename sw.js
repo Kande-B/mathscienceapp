@@ -1,7 +1,8 @@
-const CACHE_NAME = 'maths-sciences-v12-offline-pwa';
+const CACHE_NAME = 'maths-sciences-v13-offline-pwa';
 const urlsToCache = [
   './',
   './index.html',
+  './prof.html',
   './labo/index.html',
   './automatismes.html',
   './banque-ccf.html',
@@ -16,6 +17,7 @@ const urlsToCache = [
   './manifest.json',
   './data/formations.json',
   './assets/tailwind.min.css',
+  './assets/site-shell.js',
   './assets/periodic-table.js',
   './assets/home-tools.js',
   './assets/labo-tools.js',
