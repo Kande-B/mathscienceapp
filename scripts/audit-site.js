@@ -417,9 +417,9 @@ for (const sm of indexHtml.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/g
 }
 check('P31 : Modale Extrait Gratuit Fascicules 1-clic (sans mailto) + 0 erreur JS index.html', indexHtml.includes('fascicule-preview-modal') && indexHtml.includes('openFasciculePreview') && !indexHtml.includes('Demande%20Echantillon') && indexJsOk, '5 fascicules feuilletables + Payhip direct OK');
 
-// 4u. P32 : PWA Service Worker v13 complet avec tous les modules Phase 1 + Phase 2 + V3
-const swP32Ok = swCode.includes('v13') && swCode.includes('prof.html') && swCode.includes('site-shell.js') && swCode.includes('revisions.html') && swCode.includes('revisions-data.js') && swCode.includes('tp-maths-interactive.js') && swCode.includes('og-banner.png');
-check('P32 : Service Worker PWA v13 complet (Phase 1 + Phase 2 + Architecture V3 hors-ligne)', swP32Ok, 'sw.js v13 synchronisé');
+// 4u. P32 : PWA Service Worker v14 complet avec tous les modules Phase 1 + Phase 2 + V3
+const swP32Ok = swCode.includes('v14') && swCode.includes('prof.html') && swCode.includes('site-shell.js') && swCode.includes('revisions.html') && swCode.includes('revisions-data.js') && swCode.includes('tp-maths-interactive.js') && swCode.includes('og-banner.png');
+check('P32 : Service Worker PWA v14 complet (Phase 1 + Phase 2 + Architecture V3 hors-ligne)', swP32Ok, 'sw.js v14 synchronisé');
 
 // 4v. Architecture V3 (V3-1 Stepper 6 étapes, V3-2 Navbar 5 piliers, V3-3 Espace Prof & 6 Portails, V3-4 Accueil Double Vue)
 const strayRegexArt = activeHtmlFiles.filter(f => /\$1\s*<i\b/.test(read(f)));
@@ -443,6 +443,12 @@ check('V3-3 : Espace Enseignants prof.html (11 progressions, 0 Imprimer) + 6 Por
 
 const v3HomeOk = indexHtml.includes('id="view-niveaux"') && indexHtml.includes('id="view-classes"') && indexHtml.includes('switchCatalogView') && indexHtml.includes('setHeroRole') && indexHtml.includes('id="magazine-preview"') && indexHtml.includes('prof.html') && indexHtml.includes("params.get('tool')");
 check('V3-4 : Accueil index.html V3 (Sélecteur Élève/Prof, Double Vue 6 Niveaux/25 Classes, Aperçu Magazine 3 articles)', v3HomeOk, 'Hero personnalisé + Double Vue + Magazine + ?tool= OK');
+
+const ccfMathsAbc = ccfItems.filter(it => it.subject === 'maths' && (it.groupements || []).some(g => /^Grp [ABC]$/.test(g))).length;
+const ccfPc16 = ccfItems.filter(it => it.subject === 'sciences' && (it.groupements || []).some(g => /^Grp [1-6]$/.test(g))).length;
+const ccfRawDollarTitles = ccfItems.filter(it => /\$/.test(it.title)).length;
+const grpBoOk = ccfHtml.includes('value="Grp A"') && ccfHtml.includes('value="Grp 1"') && ccfMathsAbc >= 30 && ccfPc16 >= 30 && ccfRawDollarTitles === 0 && !indexHtml.includes('Terminale Bac Pro (Groupements 1 à 6)');
+check('V3-5 : Distinction BO stricte Groupements Maths (A, B, C) vs Physique-Chimie (1 à 6) sur tous les niveaux', grpBoOk, `${ccfMathsAbc} Maths A–C, ${ccfPc16} PC 1–6, ${ccfRawDollarTitles} $ brut`);
 
 // 5. Sitemap check
 const sitemap = read('sitemap.xml');

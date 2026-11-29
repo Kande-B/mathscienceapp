@@ -212,15 +212,15 @@
               </a>
               <a href="${R}seconde-bac-pro.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-sky-50 dark:hover:bg-sky-950/50 text-xs font-bold text-slate-700 dark:text-slate-200">
                 <span><i class="fa-solid fa-layer-group text-sky-500 w-5"></i> Seconde Bac Pro</span>
-                <span class="text-[10px] text-slate-400 font-semibold">Familles</span>
+                <span class="text-[10px] text-slate-400 font-semibold">A–C / 1–6</span>
               </a>
               <a href="${R}premiere-bac-pro.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-xs font-bold text-slate-700 dark:text-slate-200">
                 <span><i class="fa-solid fa-bolt text-indigo-500 w-5"></i> Première Bac Pro</span>
-                <span class="text-[10px] text-slate-400 font-semibold">Cycle term.</span>
+                <span class="text-[10px] text-slate-400 font-semibold">A–C / 1–6</span>
               </a>
               <a href="${R}terminale-bac-pro.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs font-bold text-slate-700 dark:text-slate-200">
                 <span><i class="fa-solid fa-award text-rose-500 w-5"></i> Terminale Bac Pro</span>
-                <span class="text-[10px] text-slate-400 font-semibold">Grp 1 à 6</span>
+                <span class="text-[10px] text-slate-400 font-semibold">A–C / 1–6</span>
               </a>
               <a href="${R}bts-postbac.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-950/50 text-xs font-bold text-slate-700 dark:text-slate-200">
                 <span><i class="fa-solid fa-microchip text-purple-500 w-5"></i> BTS / CS / FCIL</span>
