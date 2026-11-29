@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards BO &amp; Examens Blancs Chronométrés • 3PM, CAP, Bac Pro, BTS | ProfPro</title>
+  <meta name="description" content="108 Flashcards interactives de formules Maths-Sciences, unités SI et sécurité SGH + 5 Examens Blancs chronométrés auto-corrigés (Brevet Pro, CAP, Bac Pro Maths, Bac Pro Sciences, BTS) conformes BO.">
+  <link rel="canonical" href="https://www.profpro-mathsciences.fr/revisions.html">
+  <link rel="icon" href="./assets/icons/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/tailwind.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic-regular.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Outfit', sans-serif; }
+    body.font-dyslexic, body.font-dyslexic * {
+      font-family: 'OpenDyslexicRegular', 'OpenDyslexic', 'Inter', sans-serif !important;
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+    }
+    .fc-scene { perspective: 1100px; }
+    .fc-card { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(.22,.61,.36,1); }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .fc-back { transform: rotateY(180deg); }
+  </style>
+  <meta property="og:image" content="https://www.profpro-mathsciences.fr/assets/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.profpro-mathsciences.fr/assets/og-banner.png">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 transition-colors" title="Retour à l'accueil">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-indigo-600 flex items-center justify-center text-white text-xl shadow-lg">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div>
+          <h1 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            Révisions Express &amp; Examens Blancs
+            <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">BO 3PM → BTS</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">108 Flashcards mémorisation active • 5 Examens Blancs chronométrés • Suivi 100 % local</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="automatismes.html" class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold hover:bg-amber-100 transition-colors">
+          <i class="fa-solid fa-bolt mr-1"></i> Automatismes
+        </a>
+        <a href="banque-ccf.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold hover:bg-indigo-100 transition-colors">
+          <i class="fa-solid fa-file-signature mr-1"></i> Banque CCF
+        </a>
+        <button type="button" onclick="toggleDys()" id="rev-dys-btn" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold" title="Police OpenDyslexic">Aa Dys</button>
+        <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 flex items-center justify-center" title="Mode Clair / Sombre">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex-1 w-full space-y-6">
+
+    <!-- ONGLETS PRINCIPAUX -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm gap-1.5">
+        <button type="button" id="tab-fc" onclick="switchTab('fc')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-sm transition-all">
+          <i class="fa-solid fa-clone mr-1.5"></i> Flashcards BO (108 cartes)
+        </button>
+        <button type="button" id="tab-exam" onclick="switchTab('exam')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+          <i class="fa-solid fa-graduation-cap mr-1.5"></i> Examens Blancs Chronométrés (5 diplômes)
+        </button>
+      </div>
+      <div id="global-mastery-pill" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+        🏆 Cartes maîtrisées : 0 / 108
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VUE 1 : FLASHCARDS INTERACTIVES (108 CARTES BO)                     -->
+    <!-- =================================================================== -->
+    <section id="view-fc" class="space-y-5">
+      <!-- Filtres catégories -->
+      <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div id="fc-cat-pills" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="fc-filter-todo" onclick="toggleTodoOnly()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+              🔁 Uniquement « À revoir »
+            </button>
+            <button type="button" onclick="shuffleDeck()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+              <i class="fa-solid fa-shuffle mr-1"></i> Mélanger le paquet
+            </button>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="fc-counter" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Carte 1 / 108</span>
+            <button type="button" onclick="resetFlashcards()" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline">Réinitialiser mon suivi</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div id="fc-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Zone carte 3D -->
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="fc-scene cursor-pointer select-none" onclick="flipCard()">
+          <div id="fc-card" class="fc-card relative w-full min-h-[280px] sm:min-h-[300px]">
+            <!-- RECTO -->
+            <div class="fc-face absolute inset-0 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-800 shadow-xl flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-badge" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold uppercase tracking-wider">Maths</span>
+                <span id="fc-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-500">Nouvelle carte</span>
+              </div>
+              <div id="fc-front-text" class="text-center text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-relaxed py-4"></div>
+              <div class="text-center text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                <i class="fa-solid fa-rotate mr-1"></i> Clique sur la carte (ou touche Espace) pour voir la réponse
+              </div>
+            </div>
+            <!-- VERSO -->
+            <div class="fc-face fc-back absolute inset-0 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-emerald-950 text-white border-2 border-emerald-400/50 shadow-xl flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-extrabold uppercase tracking-wider">✓ Réponse officielle BO</span>
+                <span id="fc-back-level" class="text-xs font-bold text-slate-300"></span>
+              </div>
+              <div id="fc-back-text" class="text-center text-base sm:text-xl font-medium text-white leading-relaxed py-4"></div>
+              <div class="text-center text-[11px] font-semibold text-slate-300">
+                Évalue ta maîtrise ci-dessous : ← À revoir • → Maîtrisé !
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons d'auto-évaluation -->
+        <div class="grid grid-cols-3 gap-3">
+          <button type="button" onclick="markCard('review')" class="py-3.5 px-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-xs sm:text-sm font-extrabold transition-all">
+            🔁 À revoir (←)
+          </button>
+          <button type="button" onclick="flipCard()" class="py-3.5 px-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-extrabold hover:opacity-90 transition-all">
+            🔄 Retourner
+          </button>
+          <button type="button" onclick="markCard('mastered')" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-md transition-all">
+            ✓ Maîtrisé ! (→)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VUE 2 : 5 EXAMENS BLANCS CHRONOMÉTRÉS AUTO-CORRIGÉS                 -->
+    <!-- =================================================================== -->
+    <section id="view-exam" class="hidden space-y-6">
+      <!-- Sélecteur de diplôme -->
+      <div id="exam-picker" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Zone d'épreuve active -->
+      <div id="exam-arena" class="hidden space-y-5">
+        <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/40 shadow-lg flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span id="ex-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 text-[11px] font-extrabold uppercase mb-1">Examen Blanc</span>
+            <h2 id="ex-title" class="text-lg sm:text-xl font-extrabold font-heading"></h2>
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <div id="ex-clock" class="font-mono text-2xl sm:text-3xl font-extrabold text-sky-400 bg-slate-950/80 border border-sky-500/40 px-4 py-1.5 rounded-2xl min-w-[106px] text-center">10:00</div>
+            <button type="button" onclick="backToExamPicker()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">← Changer d’examen</button>
+          </div>
+        </div>
+
+        <!-- Résultat & Bilan par thème -->
+        <div id="exam-summary" class="hidden p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-400 shadow-lg space-y-4"></div>
+
+        <!-- Questions -->
+        <div id="exam-questions" class="space-y-4"></div>
+
+        <!-- Bouton valider -->
+        <div id="exam-submit-bar" class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">Réponds à toutes les questions (QCM + calculs numériques) puis rends ta copie pour obtenir ta note <strong>/20</strong> et ton bilan par thème.</p>
+          <button type="button" onclick="submitExam()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold shadow-md">
+            <i class="fa-solid fa-award mr-1.5"></i> Rendre ma copie &amp; Voir ma note /20
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNIÈRE DISCRÈTE FASCICULES PDF -->
+    <section class="p-5 rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="space-y-1 text-center sm:text-left">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">📚 Pour les enseignants &amp; révisions papier complètes</div>
+        <p class="text-sm font-bold text-slate-800 dark:text-slate-100">Retrouvez l’intégralité des cours, TD et sujets CCF mis en page en haute définition dans nos Fascicules Annuels PDF.</p>
+      </div>
+      <a href="index.html#fascicules" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm shrink-0 transition-colors">
+        Découvrir les Fascicules PDF →
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500">
+    <p class="font-bold text-slate-700 dark:text-slate-300">ProfPro Maths-Sciences • 108 Flashcards BO &amp; 5 Examens Blancs Chronométrés</p>
+  </footer>
+
+  <script src="assets/automatismes-gen.js"></script>
+  <script src="assets/revisions-data.js"></script>
+  <script>
+    const FC_KEY = 'profpro_flashcards_v1';
+    const EX_KEY = 'profpro_mockexams_v1';
+
+    let activeCat = 'all';
+    let todoOnly = false;
+    let deck = [];
+    let cardIdx = 0;
+    let isFlipped = false;
+
+    let currentExam = null;
+    let examAnswers = {};
+    let examLeftSec = 0;
+    let examTimer = null;
+    let examSubmitted = false;
+
+    function loadFcState() {
+      try { return JSON.parse(localStorage.getItem(FC_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveFcState(st) {
+      try { localStorage.setItem(FC_KEY, JSON.stringify(st)); } catch {}
+    }
+    function loadExBest() {
+      try { return JSON.parse(localStorage.getItem(EX_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveExBest(id, note20) {
+      const b = loadExBest();
+      if (b[id] == null || note20 > b[id]) { b[id] = note20; try { localStorage.setItem(EX_KEY, JSON.stringify(b)); } catch {} }
+    }
+
+    function toggleTheme() {
+      const d = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', d ? 'dark' : 'light');
+    }
+    function toggleDys() {
+      const a = document.body.classList.toggle('font-dyslexic');
+      localStorage.setItem('font-dyslexic', a ? '1' : '0');
+      document.getElementById('rev-dys-btn')?.classList.toggle('bg-emerald-600', a);
+      document.getElementById('rev-dys-btn')?.classList.toggle('text-white', a);
+    }
+
+    function switchTab(tab) {
+      const isFc = tab === 'fc';
+      document.getElementById('view-fc').classList.toggle('hidden', !isFc);
+      document.getElementById('view-exam').classList.toggle('hidden', isFc);
+      document.getElementById('tab-fc').className = isFc
+        ? 'px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-sm transition-all'
+        : 'px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+      document.getElementById('tab-exam').className = !isFc
+        ? 'px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-sm transition-all'
+        : 'px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+      if (!isFc && !currentExam) renderExamPicker();
+    }
+
+    // ---------- FLASHCARDS ----------
+    function renderCatPills() {
+      const el = document.getElementById('fc-cat-pills');
+      el.innerHTML = RevisionsData.CATEGORIES.map(c => {
+        const on = c.id === activeCat;
+        return `<button type="button" onclick="selectCat('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${on ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+          <i class="fa-solid ${c.icon} mr-1"></i> ${c.label}
+        </button>`;
+      }).join('');
+    }
+
+    function buildDeck() {
+      const st = loadFcState();
+      let list = RevisionsData.FLASHCARDS.filter(c => activeCat === 'all' || c.cat === activeCat);
+      if (todoOnly) {
+        const todo = list.filter(c => st[c.id] !== 'mastered');
+        if (todo.length > 0) list = todo;
+      }
+      deck = list;
+      cardIdx = 0;
+      isFlipped = false;
+      renderCard();
+      updateMasteryStats();
+    }
+
+    function selectCat(id) { activeCat = id; renderCatPills(); buildDeck(); }
+    function toggleTodoOnly() {
+      todoOnly = !todoOnly;
+      const b = document.getElementById('fc-filter-todo');
+      b.className = todoOnly
+        ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 border border-amber-500'
+        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
+      buildDeck();
+    }
+    function shuffleDeck() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      cardIdx = 0; isFlipped = false; renderCard();
+    }
+    function resetFlashcards() {
+      localStorage.removeItem(FC_KEY);
+      buildDeck();
+    }
+
+    function updateMasteryStats() {
+      const st = loadFcState();
+      const total = RevisionsData.FLASHCARDS.length;
+      const mastered = RevisionsData.FLASHCARDS.filter(c => st[c.id] === 'mastered').length;
+      document.getElementById('global-mastery-pill').textContent = `🏆 Cartes maîtrisées : ${mastered} / ${total}`;
+      const deckMastered = deck.filter(c => st[c.id] === 'mastered').length;
+      const pct = deck.length ? Math.round((deckMastered / deck.length) * 100) : 0;
+      document.getElementById('fc-progress-bar').style.width = pct + '%';
+    }
+
+    function renderCard() {
+      if (!deck.length) return;
+      const c = deck[cardIdx % deck.length];
+      const st = loadFcState()[c.id];
+      const cardEl = document.getElementById('fc-card');
+      cardEl.classList.toggle('is-flipped', isFlipped);
+      document.getElementById('fc-counter').textContent = `Carte ${(cardIdx % deck.length) + 1} / ${deck.length}`;
+      document.getElementById('fc-front-badge').textContent = c.level;
+      document.getElementById('fc-back-level').textContent = c.level;
+      document.getElementById('fc-front-text').innerHTML = c.front;
+      document.getElementById('fc-back-text').innerHTML = c.back;
+      const sb = document.getElementById('fc-status-badge');
+      if (st === 'mastered') {
+        sb.textContent = '✓ Maîtrisée';
+        sb.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+      } else if (st === 'review') {
+        sb.textContent = '🔁 À revoir';
+        sb.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
+      } else {
+        sb.textContent = 'Nouvelle carte';
+        sb.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-500';
+      }
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('fc-card').classList.toggle('is-flipped', isFlipped);
+    }
+
+    function markCard(status) {
+      if (!deck.length) return;
+      const c = deck[cardIdx % deck.length];
+      const st = loadFcState();
+      st[c.id] = status;
+      saveFcState(st);
+      updateMasteryStats();
+      isFlipped = false;
+      cardIdx = (cardIdx + 1) % deck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    // ---------- EXAMENS BLANCS CHRONOMÉTRÉS ----------
+    function renderExamPicker() {
+      const best = loadExBest();
+      const picker = document.getElementById('exam-picker');
+      picker.innerHTML = Object.values(RevisionsData.EXAM_CONFIGS).map(cfg => {
+        const b = best[cfg.id];
+        return `<article class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4 hover:border-indigo-400 transition-all">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold uppercase">${cfg.badge}</span>
+              <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${b != null ? `🏆 Record : ${b.toFixed(1).replace('.', ',')}/20` : 'Nouveau défi'}</span>
+            </div>
+            <h3 class="text-lg font-extrabold font-heading text-slate-900 dark:text-white">${cfg.title}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">${cfg.subtitle}</p>
+            <div class="flex items-center gap-3 text-[11px] font-bold text-slate-500 pt-1">
+              <span>⏱️ ${Math.round(cfg.duration / 60)} min</span>
+              <span>📝 ${cfg.qcmCount + cfg.numCount} questions variées</span>
+              <span>🎯 Note /20</span>
+            </div>
+          </div>
+          <button type="button" onclick="startExam('${cfg.id}')" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors">
+            Lancer l’Examen Blanc →
+          </button>
+        </article>`;
+      }).join('');
+    }
+
+    function backToExamPicker() {
+      clearInterval(examTimer); examTimer = null;
+      currentExam = null;
+      document.getElementById('exam-arena').classList.add('hidden');
+      document.getElementById('exam-picker').classList.remove('hidden');
+      renderExamPicker();
+    }
+
+    function startExam(examId) {
+      clearInterval(examTimer);
+      currentExam = RevisionsData.buildMockExam(examId, window.AutoGen);
+      examAnswers = {};
+      examSubmitted = false;
+      examLeftSec = currentExam.cfg.duration;
+
+      document.getElementById('exam-picker').classList.add('hidden');
+      document.getElementById('exam-arena').classList.remove('hidden');
+      document.getElementById('exam-summary').classList.add('hidden');
+      document.getElementById('exam-submit-bar').classList.remove('hidden');
+      document.getElementById('ex-badge').textContent = currentExam.cfg.badge;
+      document.getElementById('ex-title').textContent = currentExam.cfg.title;
+
+      const qBox = document.getElementById('exam-questions');
+      qBox.innerHTML = currentExam.items.map(it => {
+        if (it.kind === 'qcm') {
+          return `<div id="exq-${it.idx}" class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold">Question ${it.idx} • QCM</span>
+              <span class="text-[11px] font-bold text-slate-400">${it.theme}</span>
+            </div>
+            <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${it.questionHtml}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${it.opts.map((opt, oi) => `
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 cursor-pointer text-xs sm:text-sm font-medium">
+                  <input type="radio" name="exq_${it.idx}" value="${oi}" onchange="examAnswers[${it.idx}]=${oi}" class="mt-0.5 accent-indigo-600">
+                  <span>${opt}</span>
+                </label>`).join('')}
+            </div>
+            <div id="exfb-${it.idx}" class="hidden p-3 rounded-xl text-xs sm:text-sm"></div>
+          </div>`;
+        }
+        return `<div id="exq-${it.idx}" class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[11px] font-extrabold">Question ${it.idx} • Calcul</span>
+            <span class="text-[11px] font-bold text-slate-400">${it.theme}</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${it.questionHtml}</div>
+          <div class="flex items-center gap-2 max-w-sm">
+            <input type="text" oninput="examAnswers[${it.idx}]=this.value" placeholder="Ta réponse numérique..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-indigo-500">
+            ${it.unit ? `<span class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-slate-600 dark:text-slate-300">${it.unit}</span>` : ''}
+          </div>
+          <div id="exfb-${it.idx}" class="hidden p-3 rounded-xl text-xs sm:text-sm"></div>
+        </div>`;
+      }).join('');
+
+      updateExamClock();
+      examTimer = setInterval(() => {
+        examLeftSec--;
+        updateExamClock();
+        if (examLeftSec <= 0) {
+          clearInterval(examTimer); examTimer = null;
+          if (!examSubmitted) submitExam();
+        }
+      }, 1000);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateExamClock() {
+      const m = String(Math.floor(Math.max(0, examLeftSec) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, examLeftSec) % 60).padStart(2, '0');
+      const el = document.getElementById('ex-clock');
+      el.textContent = `${m}:${s}`;
+      el.classList.toggle('text-rose-400', examLeftSec <= 60);
+    }
+
+    function submitExam() {
+      if (!currentExam || examSubmitted) return;
+      examSubmitted = true;
+      clearInterval(examTimer); examTimer = null;
+
+      let correct = 0;
+      const byTheme = {};
+      for (const it of currentExam.items) {
+        const userAns = examAnswers[it.idx];
+        let ok = false;
+        let expectedTxt = '';
+        if (it.kind === 'qcm') {
+          ok = Number(userAns) === it.ans;
+          expectedTxt = it.opts[it.ans];
+        } else {
+          ok = AutoGen.checkAnswer(it.rawItem, userAns);
+          expectedTxt = (typeof it.answer === 'number' ? AutoGen.fmtFr(it.answer, 3) : it.answer) + (it.unit ? ' ' + it.unit : '');
+        }
+        if (ok) correct++;
+        byTheme[it.theme] = byTheme[it.theme] || { ok: 0, total: 0 };
+        byTheme[it.theme].total++;
+        if (ok) byTheme[it.theme].ok++;
+
+        const fb = document.getElementById('exfb-' + it.idx);
+        fb.classList.remove('hidden');
+        fb.className = ok
+          ? 'p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm'
+          : 'p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 text-xs sm:text-sm';
+        fb.innerHTML = `<div class="font-extrabold mb-1">${ok ? '✅ Bonne réponse !' : '❌ Réponse attendue : ' + expectedTxt}</div><div>${it.exp}</div>`;
+      }
+
+      const total = currentExam.items.length;
+      const note20 = Math.round(((correct / total) * 20) * 2) / 2;
+      saveExBest(currentExam.cfg.id, note20);
+
+      const mention = note20 >= 16 ? '🏆 Mention Très Bien' : note20 >= 14 ? '🥇 Mention Bien' : note20 >= 12 ? '🥈 Mention Assez Bien' : note20 >= 10 ? '✅ Admis (Seuil atteint)' : '📚 À consolider — Relance un essai !';
+      const weakThemes = Object.entries(byTheme).filter(([, s]) => s.ok < s.total).map(([t]) => t);
+
+      const sumEl = document.getElementById('exam-summary');
+      sumEl.classList.remove('hidden');
+      sumEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Copie corrigée — ${currentExam.cfg.title}</div>
+            <div class="text-3xl sm:text-4xl font-black font-heading text-slate-900 dark:text-white mt-1">${note20.toFixed(1).replace('.', ',')} / 20 <span class="text-base font-bold text-slate-400">(${correct}/${total})</span></div>
+            <div class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">${mention}</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="startExam('${currentExam.cfg.id}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">🎲 Nouveau sujet inédit</button>
+            <button type="button" onclick="backToExamPicker()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">Choisir un autre diplôme</button>
+          </div>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          ${weakThemes.length
+            ? `<strong>🎯 Thèmes à retravailler en priorité :</strong> ${weakThemes.map(t => `<span class="inline-block px-2.5 py-0.5 m-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200 font-bold text-xs">${t}</span>`).join(' ')}`
+            : '<strong class="text-emerald-600 dark:text-emerald-400">🎉 Sans-faute sur tous les thèmes de l’épreuve ! Tu es prêt pour le jour J !</strong>'}
+        </div>`;
+
+      document.getElementById('exam-submit-bar').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('view-fc').classList.contains('hidden')) return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      else if (e.key === 'ArrowLeft') markCard('review');
+      else if (e.key === 'ArrowRight') markCard('mastered');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+      if (localStorage.getItem('font-dyslexic') === '1') {
+        document.body.classList.add('font-dyslexic');
+        document.getElementById('rev-dys-btn')?.classList.add('bg-emerald-600', 'text-white');
+      }
+      renderCatPills();
+      buildDeck();
+      renderExamPicker();
+    });
+  </script>
+</body>
+</html>

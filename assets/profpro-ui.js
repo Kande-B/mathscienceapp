@@ -911,7 +911,7 @@
           ${!meta.isProgression ? `<a href="${escHtml(progHref)}" class="pp-btn" title="Voir toute la progression">📋 Progression</a>` : ''}
           <a href="${escHtml(laboHref)}" class="pp-btn" title="Ouvrir le Labo Virtuel (108 TP)">🧪 Labo</a>
           ${!meta.isProgression ? `<button type="button" id="pp-btn-done" class="pp-btn pp-btn-done" onclick="ProfProUI.toggleCompleted()" title="Enregistrer ce module dans ma progression">○ Maîtrisé ?</button>` : ''}
-          <button type="button" id="pp-btn-prof" class="pp-btn pp-btn-prof" onclick="ProfProUI.toggleProfBar()" title="Outils Enseignant : Vidéoprojection, Minuteur, Impression Élève/Corrigé, Export Word">👨‍🏫 Mode Prof</button>
+          <button type="button" id="pp-btn-prof" class="pp-btn pp-btn-prof" onclick="ProfProUI.toggleProfBar()" title="Outils Enseignant : Vidéoprojection, Minuteur, Corrigés &amp; Fascicules PDF">👨‍🏫 Mode Prof</button>
           <button type="button" id="pp-btn-dys" class="pp-btn" onclick="ProfProUI.toggleDyslexic()" title="Activer la police OpenDyslexic">Aa Dys</button>
           <button type="button" id="pp-btn-theme" class="pp-btn" onclick="ProfProUI.toggleTheme()" title="Basculer Clair / Sombre">🌙 Sombre</button>
         </div>
@@ -925,10 +925,9 @@
             <button type="button" id="pp-btn-sols" class="pp-btn" onclick="ProfProUI.toggleAllSolutions()" title="Afficher ou masquer tous les corrigés de la page">👁️ Afficher corrigés</button>
           </div>
           <div class="pp-prof-group">
-            <button type="button" class="pp-btn pp-btn-print-student" onclick="ProfProUI.printMode('student')" title="Imprimer en PDF A4 sans aucun corrigé + bandeau Nom/Prénom">🖨️ Imprimer Élève</button>
-            <button type="button" class="pp-btn pp-btn-print-teacher" onclick="ProfProUI.printMode('teacher')" title="Imprimer en PDF A4 avec tous les corrigés visibles">🖨️ Imprimer Corrigé</button>
-            <button type="button" class="pp-btn pp-btn-word" onclick="ProfProUI.exportWord('student')" title="Télécharger la fiche modifiable Word (.doc) sans corrigés">📝 Word Élève (.doc)</button>
-            <button type="button" class="pp-btn pp-btn-word" onclick="ProfProUI.exportWord('teacher')" title="Télécharger le corrigé modifiable Word (.doc)">📝 Word Corrigé (.doc)</button>
+            <a href="${escHtml(meta.rootRel)}banque-ccf.html" class="pp-btn" title="Ouvrir la Banque CCF &amp; Grille C1–C5">🎯 Banque CCF</a>
+            <a href="${escHtml(meta.rootRel)}automatismes.html" class="pp-btn" title="Ouvrir le Générateur d'Automatismes Infini">⚡ Automatismes</a>
+            <a href="${escHtml(homeHref)}#fascicules" class="pp-btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#ffffff;border-color:transparent;" title="Accéder aux Fascicules PDF mis en page pour l'impression en classe">📚 Fascicules PDF</a>
           </div>
         </div>
       </div>`;
@@ -1137,6 +1136,40 @@
     }
   }
 
+  // ---------- P23 : AUTO-TYPESET MATHJAX SUR TOUT CONTENU DYNAMIQUE ----------
+  function initAutoMathJax() {
+    if (typeof MutationObserver === 'undefined' || !document.body) return;
+    let pending = new Set();
+    let timer = null;
+    const flush = () => {
+      timer = null;
+      if (!window.MathJax || typeof window.MathJax.typesetPromise !== 'function') {
+        pending.clear();
+        return;
+      }
+      const nodes = [...pending].filter(el => el && el.isConnected && !el.closest('mjx-container'));
+      pending.clear();
+      if (!nodes.length) return;
+      try {
+        window.MathJax.typesetPromise(nodes).catch(() => {});
+      } catch (_) {}
+    };
+    const obs = new MutationObserver(mutations => {
+      for (const m of mutations) {
+        const target = m.target && m.target.nodeType === 1 ? m.target : (m.target && m.target.parentElement);
+        if (!target || target.closest('mjx-container') || target.closest('#pp-topbar') || target.closest('#pp-timer-widget')) continue;
+        const txt = target.textContent || '';
+        if (/(?:\$[^$\n]+\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/.test(txt)) {
+          pending.add(target);
+        }
+      }
+      if (pending.size > 0 && !timer) {
+        timer = setTimeout(flush, 60);
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
   function init() {
     if (document.getElementById('pp-topbar')) return;
     const meta = getPageMeta();
@@ -1155,6 +1188,7 @@
     }
     applyThemeFromStorage();
     applyDyslexicFromStorage();
+    initAutoMathJax();
 
     // En iframe (ex: visionneuse du Labo), synchroniser thème/dys sans encombrer le canvas
     let inIframe = false;

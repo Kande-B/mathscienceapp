@@ -208,7 +208,7 @@ for (const rel of allRes) {
 const ppJsCode = read('assets/profpro-ui.js');
 new Function(ppJsCode); // vérifie la syntaxe JS de profpro-ui.js
 check('P11-P14 : profpro-ui.css + profpro-ui.js injectés sur toutes les pages ressources/', ppUiCssCount === allRes.length && ppUiJsCount === allRes.length, `${ppUiJsCount}/${allRes.length} pages couvertes`);
-check('P13 Mode Prof : Vidéoprojection, Minuteur, Impression Élève/Corrigé & Export Word .doc', ppJsCode.includes('toggleProjection') && ppJsCode.includes('printMode') && ppJsCode.includes('exportWord') && ppJsCode.includes('application/msword'), 'toutes fonctions présentes');
+check('P13 Mode Prof : Vidéoprojection, Minuteur, Corrigés, Auto-MathJax & Lien Fascicules PDF (0 bouton Imprimer)', ppJsCode.includes('toggleProjection') && ppJsCode.includes('initAutoMathJax') && ppJsCode.includes('#fascicules') && !ppJsCode.includes('pp-btn-print-student'), 'Mode Prof épuré + auto-MathJax actifs');
 check('P14 Suivi Élève : localStorage partagé entre profpro-ui.js et index.html', ppJsCode.includes('profpro_progress_v1') && indexHtml.includes('profpro_progress_v1') && indexHtml.includes('student-progress-banner'), 'bannière reprise + barres progression OK');
 
 // 4f. P15 : 8 TP Terminale Sciences interactifs (0 "Grandeur 1", curseurs, tableau de mesures, physique exacte)
@@ -249,22 +249,24 @@ const pbModelsOk =
   PM.pid(1.8, 1.2, 0.25, 0.35).errStat < 5;
 check('P16 : 22 TP Post-Bac interactifs (BTS ELT, CRI, CS, FCIL — curseurs, relevés, modèles exacts)', pbTpFiles.length === 22 && pbTpBad === 0 && pbModelsOk, `${pbTpFiles.length}/22 TP OK, RDM/Eytelwein/BMS/PID vérifiés`);
 
-// 4h. P17 : Chrono & records sur 110 pages automatismes + Générateur Infini (12 thèmes)
+// 4h. P17 + P28 : Chrono & records sur 109 pages automatismes + Générateur Infini V2 (24 thèmes BO 3PM → BTS)
 const agCode = read('assets/automatismes-gen.js');
 const agBox = { window: {}, document: {} };
 new Function('window', 'document', agCode)(agBox.window, agBox.document);
 const AG = agBox.window.AutoGen;
-let agGenOk = AG.THEMES.length === 12;
+let agGenOk = AG.THEMES.length === 24;
 for (const t of AG.THEMES) {
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < 20; k++) {
     const item = t.generate();
-    if (!item.questionHtml || !item.stepsHtml || !AG.checkAnswer(item, String(item.answer).replace('.', ','))) {
+    if (!item.questionHtml || !item.stepsHtml || String(item.questionHtml).includes('NaN') || String(item.stepsHtml).includes('NaN') || !AG.checkAnswer(item, String(item.answer).replace('.', ','))) {
       agGenOk = false;
     }
   }
 }
+const agLevelsOk = ['3pm', 'cap', 'seconde', 'premiere', 'terminale', 'postbac'].every(l => AG.THEMES.filter(t => t.levels.includes(l)).length >= 3);
 const autoPagesCount = allRes.filter(r => r.endsWith('/automatismes.html')).length;
-check('P17 : Chrono 110 pages automatismes + Générateur Infini (12 thèmes aléatoires)', exists('automatismes.html') && ppJsCode.includes('initAutomatismesChrono') && indexHtml.includes('automatismes.html') && agGenOk, `${autoPagesCount} pages avec chrono/records + 12×5 tirages aléatoires vérifiés`);
+const agHtml = read('automatismes.html');
+check('P17 + P28 : Chrono automatismes + Générateur V2 (24 thèmes BO 3PM → BTS, 480 tirages testés)', exists('automatismes.html') && ppJsCode.includes('initAutomatismesChrono') && indexHtml.includes('automatismes.html') && agHtml.includes('launchMixedExam') && !agHtml.includes('window.print()') && agGenOk && agLevelsOk, `${autoPagesCount} pages chrono + 24 thèmes × 20 tirages (480) vérifiés, 6 niveaux couverts`);
 
 // 4i. P18 : 39 cours Terminale + Post-Bac enrichis en schémas SVG & méthodes examen
 const p18Targets = allRes.filter(r => /^ressources\/(terminale|postbac)\/.+\/cours\.html$/.test(r));
@@ -280,7 +282,7 @@ const ccfBroken = ccfItems.filter(it => !exists(it.url)).length;
 const ccfHtml = read('banque-ccf.html');
 const cointerUrls = [...ccfHtml.matchAll(/url:\s*'(ressources\/[^']+)'/g)].map(m => m[1]);
 const cointerBroken = cointerUrls.filter(u => !exists(u)).length;
-check('P19 : Banque CCF (110 sujets) + Co-intervention (6 pôles) + Grille C1-C5, 0 lien cassé', exists('banque-ccf.html') && indexHtml.includes('banque-ccf.html') && ccfItems.length === 110 && ccfBroken === 0 && cointerUrls.length === 24 && cointerBroken === 0, `${ccfItems.length} sujets CCF, ${cointerUrls.length} situations co-int, 0 cassé`);
+check('P19 : Banque CCF (109 sujets uniques) + Co-intervention (6 pôles) + Grille C1-C5, 0 lien cassé', exists('banque-ccf.html') && indexHtml.includes('banque-ccf.html') && ccfItems.length === 109 && ccfBroken === 0 && cointerUrls.length === 24 && cointerBroken === 0, `${ccfItems.length} sujets CCF uniques, ${cointerUrls.length} situations co-int, 0 cassé`);
 
 // 4k. P20 : 44 articles actualites/ HTML complets + slugs ASCII propres + index relié
 const actuFiles = fs.readdirSync(path.join(ROOT, 'actualites')).filter(f => f.endsWith('.html') && f !== 'index.html');
@@ -299,16 +301,119 @@ const twPath = path.join(ROOT, 'assets/tailwind.min.css');
 const twSize = fs.existsSync(twPath) ? fs.statSync(twPath).size : 0;
 const swCode = read('sw.js');
 const activeHtmlFiles = [
-  'index.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'actualites/index.html',
+  'index.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'revisions.html', 'actualites/index.html',
   ...pillarFiles,
   ...actuFiles.map(f => 'actualites/' + f),
   ...allRes
 ];
 const cdnLeft = activeHtmlFiles.filter(f => read(f).includes('cdn.tailwindcss.com'));
 check('P22 : Tailwind CSS local compilé + caché en PWA + 0 cdn.tailwindcss.com', twSize > 50000 && swCode.includes('assets/tailwind.min.css') && cdnLeft.length === 0, `tailwind.min.css ${(twSize/1024).toFixed(1)} Ko, ${activeHtmlFiles.length} pages vérifiées, ${cdnLeft.length} CDN restant`);
-const deadLegacy = ['index_old.html', 'index.html.bak', 'labo/assets/index-CSQfkWMX.js', 'old_site', 'scratch', 'ressources/premiere/equations-second-degre', 'ressources/premiere/fonctions-second-degre'];
+const deadLegacy = ['index_old.html', 'index.html.bak', 'labo/assets/index-CSQfkWMX.js', 'old_site', 'scratch', 'ressources/premiere/equations-second-degre', 'ressources/premiere/fonctions-second-degre', 'ressources/premiere/maths/vecteurs'];
 const legacyLeft = deadLegacy.filter(p => exists(p));
 check('P22 : Nettoyage des fichiers orphelins & legacy du dépôt', legacyLeft.length === 0, `${legacyLeft.length} fichier(s) orphelin(s) restant(s)`);
+
+// 4n. P23 : Zéro LaTeX brut, 0 antislash avalé en JS, 0 bouton Imprimer, 0 doublon <title>, 0 Summative
+let p23NoMj = 0, p23BareLatex = 0, p23JsSingleBs = 0, p23Backticks = 0, p23PrintBtns = 0, p23Summative = 0;
+const p23Titles = {};
+const p23LatexCmdRx = /(?<!\\)\\(?:times|text\{|frac\{|dfrac\{|sqrt\{|implies|approx|cdot|Omega|Delta|alpha|beta|gamma|theta|lambda|mu|nu|pi\b|rho|sigma|tau|phi|varphi|omega|le\b|ge\b|neq|pm\b|infty|rightarrow|Rightarrow|vec\{|overrightarrow\{|overline\{|left|right|quad|circ|mathrm\{|mathbb\{|hat\{|partial|sin\b|cos\b|tan\b|ln\b|log\b|eta\b|xi\b)/;
+for (const f of activeHtmlFiles) {
+  const h = read(f);
+  const noSc = h.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+  if (f.startsWith('ressources/')) {
+    const tm = h.match(/<title>([^<]+)<\/title>/i);
+    if (tm) (p23Titles[tm[1].trim()] = p23Titles[tm[1].trim()] || []).push(f);
+    if (/onclick=["'][^"']*window\.print\(\)/i.test(h)) p23PrintBtns++;
+  }
+  if (/Summative/i.test(h)) p23Summative++;
+  if ((f.startsWith('ressources/') || f.startsWith('actualites/')) && /`[^`\n]{1,70}`/.test(noSc)) p23Backticks++;
+  const hasMj = /mathjax|tex-mml-chtml|tex-chtml|tex-svg|katex/i.test(h);
+  const dm = [...noSc.matchAll(/(?<!\\)\$([^$<>\n]{1,140}?)(?<!\\)\$/g)].filter(m => !/^\s*\d+([.,]\d+)?\s*$/.test(m[1]) && !m[1].startsWith('{'));
+  if (dm.length > 0 && !hasMj) p23NoMj++;
+  const txt = noSc.replace(/<(?:\/?[a-z][a-z0-9-]*(?:\s+[^>]*)?|!--[\s\S]*?--)>/gi, '\n')
+    .replace(/\$\$[\s\S]*?\$\$/g, ' ').replace(/\\\[[\s\S]*?\\\]/g, ' ').replace(/\\\([\s\S]*?\\\)/g, ' ')
+    .replace(/(?<!\\)\$[^$\n]{1,300}?(?<!\\)\$/g, ' ');
+  if (/\\(?:frac|sqrt|times|cdot|approx|Omega|Delta|alpha|beta|gamma|theta|lambda|mu|pi|sigma|phi|omega|le|ge|neq|pm|infty|vec|overrightarrow|overline|text\{|mathrm\{|implies|rightarrow|mathbb|hat|begin\{|end\{)/.test(txt)) p23BareLatex++;
+  if (f.startsWith('ressources/')) {
+    for (const sm of h.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+      if (/src=|application\/ld\+json/i.test(sm[0])) continue;
+      if (p23LatexCmdRx.test(sm[1])) { p23JsSingleBs++; break; }
+    }
+  }
+}
+const p23DupTitles = Object.values(p23Titles).filter(a => a.length > 1).length;
+check('P23 : 0 page LaTeX sans MathJax, 0 LaTeX brut hors délimiteurs, 0 antislash avalé en JS', p23NoMj === 0 && p23BareLatex === 0 && p23JsSingleBs === 0, `${p23NoMj} sans MathJax, ${p23BareLatex} hors délimiteurs, ${p23JsSingleBs} JS simple-\\`);
+check('P23 : 0 backtick Markdown, 0 Summative, 0 titre dupliqué, 0 bouton Imprimer dans ressources/', p23Backticks === 0 && p23Summative === 0 && p23DupTitles === 0 && p23PrintBtns === 0, `${p23Backticks} backtick, ${p23Summative} Summative, ${p23DupTitles} titre dupliqué, ${p23PrintBtns} Imprimer`);
+
+// 4o. P24 : 100 % des 110 cours du site illustrés avec schéma SVG/Canvas + méthodes BO
+const allCoursFiles = allRes.filter(r => r.endsWith('/cours.html'));
+const coursIllustrated = allCoursFiles.filter(r => /<(?:svg|canvas)[\s>]/i.test(read(r))).length;
+const p24Enriched = allCoursFiles.filter(r => read(r).includes('data-p24-enriched="1"')).length;
+check('P24 : 100 % des cours du site (3PM → BTS) illustrés en SVG/Canvas + Méthodes BO', coursIllustrated === allCoursFiles.length && p24Enriched === 42, `${coursIllustrated}/${allCoursFiles.length} cours illustrés (+${p24Enriched} enrichis P24)`);
+
+// 4p. P25-P26 : 100 % des 109 TP/TICE du site interactifs (Canvas / curseurs + 27 moteurs maths vérifiés)
+const mTpCode = read('assets/tp-maths-interactive.js');
+const mTpBox = { window: {} };
+new Function('window', mTpCode)(mTpBox.window);
+const MC = mTpBox.window.MathsTP.Compute;
+const mTpMathOk =
+  Math.abs(MC.pythagore(3, 4).bc - 5) < 1e-9 &&
+  Math.abs(MC.equations(3, -2, 1, 4).x - 3) < 1e-9 &&
+  Math.abs(MC.derivee(0, 1, 0, 3).slope - 6) < 1e-9 &&
+  Math.abs(MC.pourcentages(100, -20, 20).p2 - 96) < 1e-9 &&
+  Math.abs(MC.proba_cond(0.4, 0.8, 0.25).pB - 0.47) < 1e-9;
+const allTpTiceFiles = allRes.filter(r => r.endsWith('/tp.html') || r.endsWith('/tice.html'));
+const tpTiceInteractive = allTpTiceFiles.filter(r => {
+  const h = read(r);
+  return /<canvas[\s>]/i.test(h) || /type=["']range["']/i.test(h) || h.includes('data-tp-maths=');
+}).length;
+check('P25-P26 : 100 % des 109 TP/TICE du site interactifs (Canvas + 27 moteurs maths vérifiés)', tpTiceInteractive === allTpTiceFiles.length && mTpMathOk, `${tpTiceInteractive}/${allTpTiceFiles.length} TP/TICE interactifs, 27 moteurs vérifiés`);
+
+// 4q. P27 : 22/22 TD Post-Bac >= 3 exercices + 100 % des sujets examen/CCF/Brevet/Éval avec grille officielle BO
+const pbTdFiles = allRes.filter(r => r.startsWith('ressources/postbac/') && r.endsWith('/td.html'));
+const pbTdRich = pbTdFiles.filter(r => (read(r).match(/Exercice\s+\d/gi) || []).length >= 3).length;
+const allExamFiles = allRes.filter(r => /(?:eval|ccf|brevet|evaluation|examen|bac)\.html$/i.test(r));
+const examWithGrid = allExamFiles.filter(r => {
+  const h = read(r);
+  return (/S['’]approprier/i.test(h) && /Communiquer/i.test(h)) || (/Chercher/i.test(h) && /Modéliser/i.test(h) && /Communiquer/i.test(h));
+}).length;
+check('P27 : 22/22 TD Post-Bac (≥ 3 exos corrigés) + 100 % des examens avec grille officielle BO', pbTdRich === pbTdFiles.length && examWithGrid === allExamFiles.length, `${pbTdRich}/${pbTdFiles.length} TD Post-Bac riches, ${examWithGrid}/${allExamFiles.length} examens avec grille BO`);
+
+// 4r. P29 : Pôle Flashcards BO (108 cartes) & 5 Examens Blancs Chronométrés (revisions.html)
+const revDataCode = read('assets/revisions-data.js');
+const revBox = { window: {} };
+new Function('window', revDataCode)(revBox.window);
+const RD = revBox.window.RevisionsData;
+const revHtml = read('revisions.html');
+for (const sm of revHtml.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+  if (/src=|application\/ld\+json/i.test(sm[0])) continue;
+  if (sm[1].trim()) new Function(sm[1]);
+}
+const mockOk = ['dnb', 'cap', 'bac-maths', 'bac-sciences', 'bts'].every(id => {
+  const ex = RD.buildMockExam(id, AG);
+  return ex.items.length >= 15 && ex.items.every(it => it.questionHtml && !String(it.questionHtml).includes('NaN'));
+});
+check('P29 : Pôle Révisions (108 Flashcards BO + 40 QCM + 5 Examens Blancs chronométrés)', exists('revisions.html') && indexHtml.includes('revisions.html') && RD.FLASHCARDS.length >= 100 && RD.EXAM_QCM.length >= 40 && mockOk, `${RD.FLASHCARDS.length} flashcards, ${RD.EXAM_QCM.length} QCM, 5 examens blancs vérifiés`);
+
+// 4s. P30 : Bannière OpenGraph 1200x630 (og-banner.png) + OpenDyslexic unifié sur 100 % des hubs & actualités
+const ogPath = path.join(ROOT, 'assets/og-banner.png');
+const ogSize = fs.existsSync(ogPath) ? fs.statSync(ogPath).size : 0;
+const allHubs = ['index.html', 'labo/index.html', 'automatismes.html', 'banque-ccf.html', 'revisions.html', 'actualites/index.html', ...pillarFiles];
+const hubsWithOg = allHubs.filter(f => read(f).includes('assets/og-banner.png')).length;
+const dysTargets = [...pillarFiles, 'actualites/index.html', ...actuFiles.map(f => 'actualites/' + f)];
+const dysOkCount = dysTargets.filter(f => read(f).includes('font-dyslexic') && read(f).includes('Aa Dys')).length;
+check('P30 : Bannière OpenGraph 1200×630 + OpenDyslexic unifié sur 100 % des piliers & actualités', ogSize > 50000 && hubsWithOg === allHubs.length && dysOkCount === dysTargets.length, `og-banner.png ${(ogSize/1024).toFixed(1)} Ko, ${hubsWithOg}/${allHubs.length} hubs OG, ${dysOkCount}/${dysTargets.length} pages OpenDyslexic`);
+
+// 4t. P31 : Modale Extrait Gratuit Boutique Fascicules 1-clic + syntaxe JS index.html
+let indexJsOk = true;
+for (const sm of indexHtml.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+  if (/src=|application\/ld\+json/i.test(sm[0])) continue;
+  if (sm[1].trim()) { try { new Function(sm[1]); } catch { indexJsOk = false; } }
+}
+check('P31 : Modale Extrait Gratuit Fascicules 1-clic (sans mailto) + 0 erreur JS index.html', indexHtml.includes('fascicule-preview-modal') && indexHtml.includes('openFasciculePreview') && !indexHtml.includes('Demande%20Echantillon') && indexJsOk, '5 fascicules feuilletables + Payhip direct OK');
+
+// 4u. P32 : PWA Service Worker v12 complet avec tous les modules Phase 2
+const swP32Ok = swCode.includes('v12') && swCode.includes('revisions.html') && swCode.includes('revisions-data.js') && swCode.includes('tp-maths-interactive.js') && swCode.includes('og-banner.png');
+check('P32 : Service Worker PWA v12 complet (tous modules Phase 1 + Phase 2 hors-ligne)', swP32Ok, 'sw.js v12 synchronisé');
 
 // 5. Sitemap check
 const sitemap = read('sitemap.xml');

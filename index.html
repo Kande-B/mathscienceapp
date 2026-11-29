@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Maths-Sciences App • Lycée Professionnel &amp; Supérieur">
     <meta property="og:title" content="Maths &amp; Sciences • Cours, TP &amp; CCF Lycée Professionnel &amp; BTS">
     <meta property="og:description" content="1 776 ressources interactives : cours LaTeX, automatismes 3D, simulateurs 60 FPS et sujets d'évaluation CCF/Bac Pro conformes aux référentiels nationaux.">
-    <meta property="og:image" content="https://www.profpro-mathsciences.fr/assets/icons/icon.png">
+    <meta property="og:image" content="https://www.profpro-mathsciences.fr/assets/og-banner.png">
     <meta property="og:locale" content="fr_FR">
 
     <!-- TWITTER CARDS -->
@@ -29,7 +29,7 @@
     <meta name="twitter:url" content="https://www.profpro-mathsciences.fr/">
     <meta name="twitter:title" content="Maths &amp; Sciences • Lycée Professionnel &amp; BTS">
     <meta name="twitter:description" content="Plateforme pédagogique interactive de Mathématiques et Physique-Chimie. 100% gratuit et conforme aux programmes officiels.">
-    <meta name="twitter:image" content="https://www.profpro-mathsciences.fr/assets/icons/icon.png">
+    <meta name="twitter:image" content="https://www.profpro-mathsciences.fr/assets/og-banner.png">
 
     <!-- GOOGLE SEARCH CONSOLE VERIFICATION HOOK -->
     <meta name="google-site-verification" content="google7c16e03016198e73">
@@ -335,6 +335,9 @@
                         </a>
                         <a href="banque-ccf.html" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 hover:-translate-y-0.5 transition-all flex items-center gap-2">
                             <i class="fa-solid fa-award"></i> Banque CCF &amp; Co-int.
+                        </a>
+                        <a href="revisions.html" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-sm shadow-lg shadow-purple-600/25 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-brain"></i> Flashcards &amp; Examens Blancs
                         </a>
                         <button onclick="openSpotlightSearch()" class="px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm border border-slate-200 dark:border-slate-800 shadow-sm transition-all flex items-center gap-2">
                             <i class="fa-solid fa-magnifying-glass text-indigo-500"></i> Recherche (Ctrl+K)
@@ -837,22 +840,56 @@
 
             </div>
 
-            <!-- Bannière Echantillon Gratuit -->
+            <!-- Bannière Extrait Gratuit Feuilletable (P31) -->
             <div class="p-8 rounded-3xl bg-gradient-to-r from-indigo-900/90 via-purple-900/90 to-slate-900 border border-indigo-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
                 <div class="space-y-2 text-center md:text-left">
                     <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center justify-center md:justify-start gap-1.5">
-                        <i class="fa-solid fa-gift"></i> Échantillon Gratuit
+                        <i class="fa-solid fa-book-open-reader"></i> Extrait Gratuit Immédiat (sans inscription)
                     </div>
-                    <h3 class="text-2xl font-bold font-heading">Envie d'évaluer la qualité de nos supports ?</h3>
-                    <p class="text-xs text-slate-300 max-w-xl">Recevez gratuitement par e-mail notre livret échantillon PDF de 10 pages regroupant les méthodes clés et les démonstrations géométriques illustrées.</p>
+                    <h3 class="text-2xl font-bold font-heading">Feuilletez la qualité de nos Fascicules PDF avant de commander</h3>
+                    <p class="text-xs text-slate-300 max-w-xl">Découvrez en 1 clic un aperçu réel de nos mises en page prêtes à imprimer : sommaire officiel BO, cours illustré, méthodes examen et sujet CCF corrigé (3PM, CAP, 2nde, 1ère &amp; Pack Intégral).</p>
                 </div>
-                <a href="mailto:kande@profpro-mathsciences.fr?subject=Demande%20Echantillon%20Fascicule%20Gratuit" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-indigo-950 font-extrabold text-xs shadow-lg transition-all shrink-0 flex items-center gap-2">
-                    <i class="fa-solid fa-file-pdf text-red-500"></i> Demander l'Extrait Gratuit
-                </a>
+                <button type="button" onclick="openFasciculePreview('1ere')" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-lg transition-all shrink-0 flex items-center gap-2">
+                    <i class="fa-solid fa-eye"></i> Feuilleter un Extrait Gratuit
+                </button>
             </div>
 
         </div>
     </section>
+
+    <!-- MODALE P31 : FEUILLETAGE EXTRAIT GRATUIT FASCICULES PDF -->
+    <div id="fascicule-preview-modal" onclick="if(event.target===this) closeFasciculePreview()" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[95] flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-sm font-bold shadow-sm"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div>
+                        <h3 class="font-bold font-heading text-slate-900 dark:text-white text-base sm:text-lg">Aperçu Gratuit des Fascicules Annuels PDF</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Mise en page haute définition prête à photocopier pour vos classes.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeFasciculePreview()" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800" aria-label="Fermer l'aperçu">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="px-6 pt-4 pb-2 border-b border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 bg-white dark:bg-slate-900 shrink-0" id="fasc-preview-tabs">
+                <button type="button" data-fid="1ere" onclick="renderFasciculePreview('1ere')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white">1ère Bac Pro (24,90 €)</button>
+                <button type="button" data-fid="2nde" onclick="renderFasciculePreview('2nde')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2nde Bac Pro (22,90 €)</button>
+                <button type="button" data-fid="cap" onclick="renderFasciculePreview('cap')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cycle CAP (19,90 €)</button>
+                <button type="button" data-fid="3pm" onclick="renderFasciculePreview('3pm')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">3ème PM (17,90 €)</button>
+                <button type="button" data-fid="pack" onclick="renderFasciculePreview('pack')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">👑 Pack Intégral (59 €)</button>
+            </div>
+            <div id="fasc-preview-body" class="flex-1 overflow-y-auto p-5 sm:p-6 bg-slate-50/70 dark:bg-slate-950/60 space-y-5"></div>
+            <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">
+                    <i class="fa-solid fa-lock text-emerald-500 mr-1"></i> Paiement sécurisé Payhip • Téléchargement PDF HD immédiat
+                </div>
+                <a id="fasc-preview-cta" href="https://payhip.com/b/0sOQA" target="_blank" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-md transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping"></i> Télécharger le Fascicule Complet
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="bg-slate-900 text-slate-400 text-xs py-10 border-t border-slate-800">
@@ -935,9 +972,6 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="HomeTools.Formulaire.print()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
-                        <i class="fa-solid fa-print"></i> <span class="hidden sm:inline">Imprimer A4</span>
-                    </button>
                     <button type="button" onclick="closeFormulaireModal()" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800" aria-label="Fermer le formulaire">
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
@@ -1169,7 +1203,7 @@
                 <div id="ccf-pane-comp" class="hidden space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                         <span>Cliquez sur le niveau de maîtrise (<strong>TI</strong> / <strong>I</strong> / <strong>S</strong> / <strong>TS</strong>) et ajustez le barème :</span>
-                        <button type="button" onclick="HomeTools.CCF.printGrid()" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold hover:opacity-90 flex items-center gap-1.5"><i class="fa-solid fa-print"></i> Imprimer la grille</button>
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold">Calcul instantané conforme BO</span>
                     </div>
                     <div id="ccf-comp-rows" class="space-y-2"></div>
                     <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1828,8 +1862,99 @@
         document.addEventListener('keydown', e => {
             if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSpotlightSearch(); }
             if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); openSpotlightSearch(); }
-            if (e.key === 'Escape') { closeSpotlightSearch(); closeFormulaireModal(); closeConverterModal(); closePeriodicTableModal(); closeGradeSimulatorModal(); closeClassModal(); }
+            if (e.key === 'Escape') { closeSpotlightSearch(); closeFormulaireModal(); closeConverterModal(); closePeriodicTableModal(); closeGradeSimulatorModal(); closeClassModal(); closeFasciculePreview(); }
         });
+
+        // 12b. MODALE P31 : FEUILLETAGE EXTRAIT GRATUIT FASCICULES PDF
+        const FASCICULE_SAMPLES = {
+            '1ere': {
+                title: 'Pack Annuel Intégral 1ère Bac Pro (Maths + Sciences)',
+                price: '24,90 €', oldPrice: '49,00 €', pages: '180+ pages PDF HD', url: 'https://payhip.com/b/0sOQA',
+                toc: ['Second degré & Optimisation (Δ, sommet, parabole)', 'Nombre dérivé, tangente & étude de variations', 'Suites arithmétiques & géométriques appliquées', 'Statistiques à 2 variables & Probabilités conditionnelles', 'Électricité sinusoïdale, Mécanique Énergie, Thermique RE2020 & Dosages'],
+                excerptTitle: 'Extrait Séquence 3 — Dérivation & Coût minimal en atelier',
+                excerptBody: '<strong>Problème professionnel :</strong> Le coût de production (en €) de <em>x</em> pièces usinées est modélisé par <em>C</em>(<em>x</em>) = 0,2<em>x</em>² − 16<em>x</em> + 500 sur [10 ; 80].<br><strong>1.</strong> Calculer <em>C’</em>(<em>x</em>) = 0,4<em>x</em> − 16.<br><strong>2.</strong> Résoudre <em>C’</em>(<em>x</em>) = 0 ⇒ <em>x</em> = 40 pièces.<br><strong>3.</strong> Dresser le tableau de variations : le coût minimal vaut <strong><em>C</em>(40) = 180 €</strong>.',
+                gridNote: 'Grille officielle BO C1–C5 (TI / I / S / TS) + corrigé complet enseignant inclus sur chaque séquence.'
+            },
+            '2nde': {
+                title: 'Pack Annuel Intégral 2nde Bac Pro (Maths + Sciences)',
+                price: '22,90 €', oldPrice: '45,00 €', pages: '165+ pages PDF HD', url: 'https://payhip.com/b/0JL5f',
+                toc: ['Résolution de problèmes, Pourcentages & Proportionnalité', 'Équations du 1er degré & Fonctions de référence', 'Géométrie plane, Trigonométrie SOHCAHTOA & Volumes 3D', 'Statistiques 1 variable & Fluctuation d’échantillonnage', 'Circuits CC, Moments de forces, Acoustique, Optique & Sécurité SGH'],
+                excerptTitle: 'Extrait Séquence 5 — Moment d’une force & Serrage dynamométrique',
+                excerptBody: '<strong>Situation métier (MVM / MELEC) :</strong> Un mécanicien serre une vis de culasse avec une clé de bras de levier <em>d</em> = 35 cm en exerçant une force perpendiculaire <em>F</em> = 140 N.<br><strong>Calcul BO :</strong> Conversion <em>d</em> = 0,35 m ⇒ <em>M</em> = <em>F</em> × <em>d</em> = 140 × 0,35 = <strong>49 N·m</strong>.',
+                gridNote: 'Fiches Élève prêtes à photocopier + Fiches Corrigé Prof + Automatismes d’ouverture de séance.'
+            },
+            'cap': {
+                title: 'Pack Annuel Intégral Cycle CAP (Maths + Sciences)',
+                price: '19,90 €', oldPrice: '39,00 €', pages: '140+ pages PDF HD', url: 'https://payhip.com/b/x3quK',
+                toc: ['Proportionnalité, Pourcentages, Factures & Devis HT/TTC', 'Équations simples, Pythagore, Périmètres, Aires & Volumes/Litres', 'Statistiques & Probabilités (tableaux & diagrammes)', 'Sécurité produits chimiques SGH/EPI, pH & Dilution', 'Électricité (U, I, P, E), Poids/Masse, Équilibre & Acoustique SST'],
+                excerptTitle: 'Extrait Sujet CCF CAP — Protection auditive en atelier',
+                excerptBody: '<strong>Contexte CCF :</strong> Deux scies identiques fonctionnent simultanément et émettent chacune <strong>83 dB(A)</strong>.<br><strong>Question C2/C3 :</strong> Calculer le niveau sonore total et indiquer si le port du casque anti-bruit est obligatoire.<br><strong>Corrigé :</strong> <em>L</em><sub>tot</sub> = 83 + 3 = <strong>86 dB(A) ≥ 85 dB(A)</strong> → Port des EPI <strong>obligatoire</strong>.',
+                gridNote: 'Sujets CCF calibrés 45 min avec appels examinateur et grille officielle C1–C5 prête à remplir.'
+            },
+            '3pm': {
+                title: 'Fascicule Annuel 3ème Prépa-Métiers (Mathématiques DNB Pro)',
+                price: '17,90 €', oldPrice: '35,00 €', pages: '130+ pages PDF HD', url: 'https://payhip.com/b/LEI8f',
+                toc: ['Calcul numérique, Fractions, Puissances & Divisibilité', 'Calcul littéral, Équations & Fonctions affines', 'Théorèmes de Pythagore, Thalès, Trigonométrie & Homothétie', 'Statistiques, Probabilités & Algorithmique Scratch', 'Sujets complets type Brevet DNB Série Professionnelle corrigés'],
+                excerptTitle: 'Extrait Sujet Brevet DNB Pro — Équerrage d’une charpente',
+                excerptBody: '<strong>Énoncé :</strong> Un charpentier mesure les 3 côtés d’un assemblage triangulaire : <em>AB</em> = 1,20 m, <em>AC</em> = 1,60 m et <em>BC</em> = 2,00 m.<br><strong>Rédaction attendue :</strong> <em>BC</em>² = 4,00 et <em>AB</em>² + <em>AC</em>² = 1,44 + 2,56 = 4,00. D’après la <strong>réciproque du théorème de Pythagore</strong>, l’assemblage est parfaitement d’équerre (90°).',
+                gridNote: 'Grille officielle DNB Cycle 4 (6 compétences) + sujets type Brevet notés sur 100 points.'
+            },
+            'pack': {
+                title: 'Pack Intégral Enseignant — Tous les 7 Grands Fascicules Annuels',
+                price: '59,00 €', oldPrice: '149,00 €', pages: '80+ séquences PDF HD', url: 'https://payhip.com/b/E459q',
+                toc: ['Intégralité 3PM + CAP + Seconde Pro + Première Pro (Maths & Sciences)', 'Plus de 80 séquences complètes : Cours, Activités, TD, TP & Évaluations', 'Tous les corrigés rédigés prof + grilles C1–C5 et DNB incluses', 'Mise en page professionnelle A4 vectorielle prête à imprimer', 'Économie immédiate de 90 € (soit −60 % vs achat séparé)'],
+                excerptTitle: 'Idéal néo-titulaires, contractuels & équipes pédagogiques LP',
+                excerptBody: 'Gagnez des <strong>centaines d’heures de préparation</strong> sur l’année scolaire : toutes vos classes de voie professionnelle (3PM, CAP, 2nde, 1ère) disposent de supports cohérents, rigoureusement conformes aux <strong>programmes officiels BO</strong>, et directement assortis aux simulateurs interactifs gratuits du site.',
+                gridNote: 'Accès immédiat par téléchargement sécurisé Payhip + support enseignant inclus.'
+            }
+        };
+
+        function openFasciculePreview(id) {
+            document.getElementById('fascicule-preview-modal').classList.remove('hidden');
+            renderFasciculePreview(id || '1ere');
+        }
+        function closeFasciculePreview() {
+            document.getElementById('fascicule-preview-modal')?.classList.add('hidden');
+        }
+        function renderFasciculePreview(id) {
+            const item = FASCICULE_SAMPLES[id] || FASCICULE_SAMPLES['1ere'];
+            document.querySelectorAll('#fasc-preview-tabs button').forEach(btn => {
+                const on = btn.dataset.fid === id;
+                btn.className = on
+                    ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm'
+                    : 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+            });
+            document.getElementById('fasc-preview-body').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold uppercase">${item.pages}</span>
+                        <h4 class="text-lg sm:text-xl font-extrabold font-heading text-slate-900 dark:text-white mt-1">${item.title}</h4>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 line-through">${item.oldPrice}</span>
+                        <div class="text-2xl font-black font-heading text-amber-500">${item.price}</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">📑 Extrait du Sommaire Officiel BO</div>
+                        <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
+                            ${item.toc.map(t => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-0.5"></i><span>${t}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-800 shadow-sm space-y-2.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">📄 Aperçu Page Type (PDF A4)</div>
+                        <div class="text-sm font-extrabold text-slate-900 dark:text-white">${item.excerptTitle}</div>
+                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${item.excerptBody}</p>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+                            <i class="fa-solid fa-circle-check mr-1"></i> ${item.gridNote}
+                        </div>
+                    </div>
+                </div>`;
+            const cta = document.getElementById('fasc-preview-cta');
+            cta.href = item.url;
+            cta.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Commander (${item.price}) sur Payhip →`;
+        }
 
         // 13. INITIALISATION
         window.addEventListener('DOMContentLoaded', () => {

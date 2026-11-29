@@ -1,10 +1,11 @@
-const CACHE_NAME = 'maths-sciences-v11-offline-pwa';
+const CACHE_NAME = 'maths-sciences-v12-offline-pwa';
 const urlsToCache = [
   './',
   './index.html',
   './labo/index.html',
   './automatismes.html',
   './banque-ccf.html',
+  './revisions.html',
   './actualites/index.html',
   './3eme-prepa-metiers.html',
   './cap-maths-sciences.html',
@@ -22,9 +23,12 @@ const urlsToCache = [
   './assets/profpro-ui.js',
   './assets/tp-term-sciences.js',
   './assets/tp-postbac.js',
+  './assets/tp-maths-interactive.js',
   './assets/automatismes-gen.js',
   './assets/banque-ccf-data.js',
+  './assets/revisions-data.js',
   './assets/icons/icon.png',
+  './assets/og-banner.png',
   './ressources/terminale/progression_sciences.html',
   './ressources/postbac/progression_postbac.html'
 ];
