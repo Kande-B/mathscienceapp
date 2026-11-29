@@ -4,22 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cours - Transformée de Laplace & Fonctions de Transfert - BTS Électrotechnique</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 900: '#14532d' }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            heading: ['Outfit', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="../../../../../assets/tailwind.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
@@ -38,6 +23,10 @@
       .card-shadow { box-shadow: none; border: 1px solid #ccc; }
     }
   </style>
+    <link rel="stylesheet" href="../../../../../assets/profpro-ui.css">
+  <meta name="description" content="Cours - Transformée de Laplace &amp; Fonctions de Transfert - BTS Électrotechnique — Cours, exercices, TP 60 FPS et sujets CCF gratuits en Maths-Sciences (BTS &amp; Post-Bac) conformes au programme officiel sur profpro-mathsciences.fr.">
+  <link rel="canonical" href="https://www.profpro-mathsciences.fr/ressources/postbac/bts-elt/maths/transformee-laplace-asservissements/cours.html">
+  <script type="application/ld+json" data-seo-p21="1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.profpro-mathsciences.fr/"},{"@type":"ListItem","position":2,"name":"BTS & Post-Bac","item":"https://www.profpro-mathsciences.fr/bts-postbac.html"},{"@type":"ListItem","position":3,"name":"Cours - Transformée de Laplace & Fonctions de Transfert - BTS Électrotechnique","item":"https://www.profpro-mathsciences.fr/ressources/postbac/bts-elt/maths/transformee-laplace-asservissements/cours.html"}]}</script>
 </head>
 <body class="text-slate-800 bg-slate-50 min-h-screen pb-20">
   <header class="bg-slate-900 text-white sticky top-0 z-50 border-b border-slate-800 shadow-md">
@@ -78,31 +67,27 @@
 
         $$F(p) = \mathcal{L}\{f(t)\} = \int_0^\infty f(t) e^{-pt} dt$$
 
-        **Tableau des transformées usuelles :**
+        <strong>Tableau des transformées usuelles :</strong>
 
-        - **Impulsion de Dirac $\delta(t)$** $\to 1$
-
-        - **Échelon $1(t)$** $\to \frac{1}{p}$
-
-        - **Rampe $t \cdot 1(t)$** $\to \frac{1}{p^2}$
-
-        - **Exponentielle $e^{-a t} \cdot 1(t)$** $\to \frac{1}{p+a}$
-
-        - **Sinus $\sin(\omega t)$** $\to \frac{\omega}{p^2 + \omega^2}$ ; **Cosinus $\cos(\omega t)$** $\to \frac{p}{p^2 + \omega^2}$
+        <ul class="list-disc pl-5 space-y-2.5">
+          <li><strong>Impulsion de Dirac $\delta(t)$</strong> $\to 1$</li>
+          <li><strong>Échelon $1(t)$</strong> $\to \frac{1}{p}$</li>
+          <li><strong>Rampe $t \cdot 1(t)$</strong> $\to \frac{1}{p^2}$</li>
+          <li><strong>Exponentielle $e^{-a t} \cdot 1(t)$</strong> $\to \frac{1}{p+a}$</li>
+          <li><strong>Sinus $\sin(\omega t)$</strong> $\to \frac{\omega}{p^2 + \omega^2}$ ; <strong>Cosinus $\cos(\omega t)$</strong> $\to \frac{p}{p^2 + \omega^2}$</li>
+        </ul>
       </div>
     </section>
 
     <section class="bg-white rounded-3xl p-6 md:p-8 card-shadow border border-slate-200 space-y-4">
       <h2 class="text-2xl font-bold font-heading text-slate-900 border-b border-slate-100 pb-3 text-sky-700">2. Propriétés Opérationnelles &amp; Théorèmes Limites</h2>
       <div class="text-sm md:text-base text-slate-700 leading-relaxed space-y-3">
-        - **Dérivation** : $\mathcal{L}\{f'(t)\} = p F(p) - f(0^+)$ (Transforme les équations différentielles en équations algébriques !).
-
-        - **Intégration** : $\mathcal{L}\{\int_0^t f(x)dx\} = \frac{F(p)}{p}$.
-
-        - **Théorème de la valeur initiale** : $\lim_{t \to 0^+} f(t) = \lim_{p \to \infty} [p F(p)]$.
-
-        - **Théorème de la valeur finale** : $\lim_{t \to \infty} f(t) = \lim_{p \to 0} [p F(p)]$.
-      </div>
+        <ul class="list-disc pl-5 space-y-2.5">
+          <li><strong>Dérivation</strong> : $\mathcal{L}\{f'(t)\} = p F(p) - f(0^+)$ (Transforme les équations différentielles en équations algébriques !).</li>
+          <li><strong>Intégration</strong> : $\mathcal{L}\{\int_0^t f(x)dx\} = \frac{F(p)}{p}$.</li>
+          <li><strong>Théorème de la valeur initiale</strong> : $\lim_{t \to 0^+} f(t) = \lim_{p \to \infty} [p F(p)]$.</li>
+          <li><strong>Théorème de la valeur finale</strong> : $\lim_{t \to \infty} f(t) = \lim_{p \to 0} [p F(p)]$.</li>
+        </ul>      </div>
     </section>
 
     <section class="bg-white rounded-3xl p-6 md:p-8 card-shadow border border-slate-200 space-y-4">
@@ -110,11 +95,11 @@
       <div class="text-sm md:text-base text-slate-700 leading-relaxed space-y-3">
         Un système linéaire invariant est caractérisé par sa fonction de transfert $H(p) = \frac{S(p)}{E(p)}$.
 
-        - **Premier ordre** : $H(p) = \frac{K}{1 + \tau p}$ (Pulsation de coupure $\omega_c = 1/\tau$).
-
-        - **Deuxième ordre** : $H(p) = \frac{K}{1 + \frac{2z}{\omega_0}p + \frac{p^2}{\omega_0^2}}$.
-
-        - **Diagramme de Bode** : tracé en échelle logarithmique de $G_{dB}(\omega) = 20 \log_{10} |H(j\omega)|$ et $\varphi(\omega) = \arg H(j\omega)$.
+        <ul class="list-disc pl-5 space-y-2.5">
+          <li><strong>Premier ordre</strong> : $H(p) = \frac{K}{1 + \tau p}$ (Pulsation de coupure $\omega_c = 1/\tau$).</li>
+          <li><strong>Deuxième ordre</strong> : $H(p) = \frac{K}{1 + \frac{2z}{\omega_0}p + \frac{p^2}{\omega_0^2}}$.</li>
+          <li><strong>Diagramme de Bode</strong> : tracé en échelle logarithmique de $G_{dB}(\omega) = 20 \log_{10} |H(j\omega)|$ et $\varphi(\omega) = \arg H(j\omega)$.</li>
+        </ul>
       </div>
     </section>
 
@@ -143,10 +128,45 @@
       </div>
     </section>
 
+  
+    <!-- P18 : SCHÉMA VISUEL SVG & FICHE MÉTHODE EXAMEN -->
+    <section data-p18-enriched="1" class="bg-white rounded-3xl p-6 md:p-8 card-shadow border border-slate-200 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <h2 class="text-xl md:text-2xl font-bold font-heading text-slate-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-diagram-project text-indigo-600"></i> Synthèse Visuelle : Diagramme de Bode Asymptotique & Pulsation de Coupure ω₀
+        </h2>
+        <a href="tp.html" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition-colors shrink-0">
+          <i class="fa-solid fa-laptop-code"></i> Manipuler sur le TP 60 FPS
+        </a>
+      </div>
+      
+      <figure class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+        <svg viewBox="0 0 640 230" class="w-full h-auto max-h-64 mx-auto block" role="img" aria-label="1er ordre : pente −20 dB/décade • 2nd ordre : pente −40 dB/décade et résonance si ζ < 0,707">
+          <rect width="640" height="230" rx="14" fill="#ffffff"/>
+          <line x1="65" y1="185" x2="585" y2="185" stroke="#475569" stroke-width="2"/><line x1="65" y1="185" x2="65" y2="25" stroke="#475569" stroke-width="2"/><polyline points="65,75 290,75 565,180" fill="none" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="2"/><path d="M65,75 L230,75 Q290,42 335,96 L565,180" fill="none" stroke="#4f46e5" stroke-width="3.2"/><line x1="290" y1="30" x2="290" y2="185" stroke="#e11d48" stroke-dasharray="4,3" stroke-width="1.5"/><text x="290" y="204" text-anchor="middle" fill="#be123c" font-size="12" font-weight="800">ω₀</text><text x="115" y="64" fill="#4f46e5" font-size="12.5" font-weight="800">20·log(K)</text><text x="415" y="112" fill="#4f46e5" font-size="12.5" font-weight="800">Pente −40 dB/déc</text>
+        </svg>
+        <figcaption class="text-center text-xs font-semibold text-slate-500">1er ordre : pente −20 dB/décade • 2nd ordre : pente −40 dB/décade et résonance si ζ < 0,707</figcaption>
+      </figure>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-indigo-50 border-l-4 border-indigo-500 space-y-1.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-compass"></i> Méthode Examen (Bac Pro / BTS)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mettre $H(p)$ sous forme canonique $\dfrac{K}{1 + 2\zeta(p/\omega_0) + (p/\omega_0)^2}$ pour lire instantanément $K$, $\omega_0$ et $\zeta$.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation"></i> Piège Classique à Éviter
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Le théorème de la valeur finale $\lim_{t\to\infty} s(t) = \lim_{p\to 0} p\cdot S(p)$ ne s’applique que si le système est <strong>stable</strong> (tous les pôles à partie réelle strictement négative).</p>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="max-w-5xl mx-auto px-4 pt-12 pb-6 border-t border-slate-200 text-center text-xs text-slate-500 space-y-2">
     <p class="font-bold text-slate-700">Labo Maths Sciences • Enseignement Supérieur &amp; BTS Électrotechnique</p>
     <p>Ressources pédagogiques interactives Post-Bac en accès libre • Conçu pour la préparation aux épreuves du BTS.</p>
   </footer>
+    <script defer src="../../../../../assets/profpro-ui.js"></script>
 </body>
 </html>

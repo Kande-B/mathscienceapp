@@ -4,22 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cours - Séries de Fourier & Harmoniques - BTS Électrotechnique</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 900: '#14532d' }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            heading: ['Outfit', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="../../../../../assets/tailwind.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
@@ -38,6 +23,10 @@
       .card-shadow { box-shadow: none; border: 1px solid #ccc; }
     }
   </style>
+    <link rel="stylesheet" href="../../../../../assets/profpro-ui.css">
+  <meta name="description" content="Cours - Séries de Fourier &amp; Harmoniques - BTS Électrotechnique — Cours, exercices, TP 60 FPS et sujets CCF gratuits en Maths-Sciences (BTS &amp; Post-Bac) conformes au programme officiel sur profpro-mathsciences.fr.">
+  <link rel="canonical" href="https://www.profpro-mathsciences.fr/ressources/postbac/bts-elt/maths/series-fourier-harmoniques/cours.html">
+  <script type="application/ld+json" data-seo-p21="1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.profpro-mathsciences.fr/"},{"@type":"ListItem","position":2,"name":"BTS & Post-Bac","item":"https://www.profpro-mathsciences.fr/bts-postbac.html"},{"@type":"ListItem","position":3,"name":"Cours - Séries de Fourier & Harmoniques - BTS Électrotechnique","item":"https://www.profpro-mathsciences.fr/ressources/postbac/bts-elt/maths/series-fourier-harmoniques/cours.html"}]}</script>
 </head>
 <body class="text-slate-800 bg-slate-50 min-h-screen pb-20">
   <header class="bg-slate-900 text-white sticky top-0 z-50 border-b border-slate-800 shadow-md">
@@ -76,11 +65,11 @@
       <div class="text-sm md:text-base text-slate-700 leading-relaxed space-y-3">
         Tout signal périodique $f(t)$ de période $T = \frac{2\pi}{\omega}$ continu par morceaux se décompose de façon unique en une somme de fonctions sinusoïdales :
         $$f(t) = a_0 + \sum_{n=1}^\infty (a_n \cos n\omega t + b_n \sin n\omega t)$$
-        - **Composante continue $a_0$** : $a_0 = \frac{1}{T}\int_0^T f(t)dt$.
-
-        - **Coefficients $a_n$** : $a_n = \frac{2}{T}\int_0^T f(t)\cos(n\omega t)dt$.
-
-        - **Coefficients $b_n$** : $b_n = \frac{2}{T}\int_0^T f(t)\sin(n\omega t)dt$.
+        <ul class="list-disc pl-5 space-y-2.5">
+          <li><strong>Composante continue $a_0$</strong> : $a_0 = \frac{1}{T}\int_0^T f(t)dt$.</li>
+          <li><strong>Coefficients $a_n$</strong> : $a_n = \frac{2}{T}\int_0^T f(t)\cos(n\omega t)dt$.</li>
+          <li><strong>Coefficients $b_n$</strong> : $b_n = \frac{2}{T}\int_0^T f(t)\sin(n\omega t)dt$.</li>
+        </ul>
       </div>
     </section>
 
@@ -89,23 +78,26 @@
       <div class="text-sm md:text-base text-slate-700 leading-relaxed space-y-3">
         L'analyse préalable des symétries permet de diviser les calculs par deux :
 
-        - **Si $f(t)$ est PAIRE** ($f(-t) = f(t)$) $\implies b_n = 0$. Seuls les termes en $\cos$ subsistent.
-
-        - **Si $f(t)$ est IMPAIRE** ($f(-t) = -f(t)$) $\implies a_0 = 0$ et $a_n = 0$. Seuls les termes en $\sin$ subsistent.
-
-        - **Si $f(t)$ a une SYMÉTRIE DE GLISSEMENT** ($f(t + T/2) = -f(t)$) $\implies a_0 = 0$ et tous les **harmoniques de rang pair sont nuls** ($a_{2k} = b_{2k} = 0$).
+        <ul class="list-disc pl-5 space-y-2.5">
+          <li><strong>Si $f(t)$ est PAIRE</strong> ($f(-t) = f(t)$) $\implies b_n = 0$. Seuls les termes en $\cos$ subsistent.</li>
+          <li><strong>Si $f(t)$ est IMPAIRE</strong> ($f(-t) = -f(t)$) $\implies a_0 = 0$ et $a_n = 0$. Seuls les termes en $\sin$ subsistent.</li>
+          <li><strong>Si $f(t)$ a une SYMÉTRIE DE GLISSEMENT</strong> ($f(t + T/2) = -f(t)$) $\implies a_0 = 0$ et tous les <strong>harmoniques de rang pair sont nuls</strong> ($a_{2k} = b_{2k} = 0$).</li>
+        </ul>
       </div>
     </section>
 
     <section class="bg-white rounded-3xl p-6 md:p-8 card-shadow border border-slate-200 space-y-4">
       <h2 class="text-2xl font-bold font-heading text-slate-900 border-b border-slate-100 pb-3 text-sky-700">3. Théorème de Parseval, THD &amp; Puissance Déformante</h2>
       <div class="text-sm md:text-base text-slate-700 leading-relaxed space-y-3">
-        - **Théorème de Parseval** : La valeur efficace au carré d'un signal déformé est égale à la somme des carrés des valeurs efficaces de tous ses harmoniques :
+        <ul class="list-disc pl-5 space-y-2.5">
+          <li><strong>Théorème de Parseval</strong> : La valeur efficace au carré d'un signal déformé est égale à la somme des carrés des valeurs efficaces de tous ses harmoniques :</li>
+        </ul>
         $$F_{eff}^2 = a_0^2 + \sum_{n=1}^\infty \frac{a_n^2 + b_n^2}{2} = F_0^2 + F_{1,eff}^2 + F_{2,eff}^2 + \dots$$
 
-        - **Taux de Distortion Harmonique (THD)** : $\text{THD} = \frac{\sqrt{\sum_{n=2}^\infty F_{n,eff}^2}}{F_{1,eff}} = \frac{\sqrt{F_{eff}^2 - F_{1,eff}^2}}{F_{1,eff}}$.
-
-        - **Puissance Déformante $N$** : $S = \sqrt{P^2 + Q^2 + N^2}$. En présence d'harmoniques, le facteur de puissance global s'effondre : $\cos\varphi_{global} = \frac{P}{S} = \frac{I_{1,eff}}{I_{eff}} \cdot \cos\varphi_1$.
+        <ul class="list-disc pl-5 space-y-2.5">
+          <li><strong>Taux de Distortion Harmonique (THD)</strong> : $\text{THD} = \frac{\sqrt{\sum_{n=2}^\infty F_{n,eff}^2}}{F_{1,eff}} = \frac{\sqrt{F_{eff}^2 - F_{1,eff}^2}}{F_{1,eff}}$.</li>
+          <li><strong>Puissance Déformante $N$</strong> : $S = \sqrt{P^2 + Q^2 + N^2}$. En présence d'harmoniques, le facteur de puissance global s'effondre : $\cos\varphi_{global} = \frac{P}{S} = \frac{I_{1,eff}}{I_{eff}} \cdot \cos\varphi_1$.</li>
+        </ul>
       </div>
     </section>
 
@@ -134,10 +126,45 @@
       </div>
     </section>
 
+  
+    <!-- P18 : SCHÉMA VISUEL SVG & FICHE MÉTHODE EXAMEN -->
+    <section data-p18-enriched="1" class="bg-white rounded-3xl p-6 md:p-8 card-shadow border border-slate-200 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <h2 class="text-xl md:text-2xl font-bold font-heading text-slate-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-diagram-project text-indigo-600"></i> Synthèse Visuelle : Décomposition Spectrale de Fourier & Taux de Distorsion (THD)
+        </h2>
+        <a href="tp.html" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition-colors shrink-0">
+          <i class="fa-solid fa-laptop-code"></i> Manipuler sur le TP 60 FPS
+        </a>
+      </div>
+      
+      <figure class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+        <svg viewBox="0 0 640 230" class="w-full h-auto max-h-64 mx-auto block" role="img" aria-label="Tout signal périodique = valeur moyenne + fondamental (f₁) + harmoniques (n·f₁)">
+          <rect width="640" height="230" rx="14" fill="#ffffff"/>
+          <line x1="65" y1="190" x2="580" y2="190" stroke="#475569" stroke-width="2"/><line x1="65" y1="190" x2="65" y2="28" stroke="#475569" stroke-width="2"/><rect x="115" y="45" width="34" height="145" fill="#10b981"/><rect x="225" y="138" width="34" height="52" fill="#f59e0b"/><rect x="335" y="158" width="34" height="32" fill="#f59e0b"/><rect x="445" y="168" width="34" height="22" fill="#f59e0b"/><text x="132" y="208" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">f₁ (Fond.)</text><text x="242" y="208" text-anchor="middle" fill="#d97706" font-size="12" font-weight="700">3·f₁</text><text x="352" y="208" text-anchor="middle" fill="#d97706" font-size="12" font-weight="700">5·f₁</text><text x="462" y="208" text-anchor="middle" fill="#d97706" font-size="12" font-weight="700">7·f₁</text><text x="320" y="50" fill="#1e293b" font-size="13" font-weight="800">THD = √(Σ I_n²) / I₁   (n ≥ 2)</text>
+        </svg>
+        <figcaption class="text-center text-xs font-semibold text-slate-500">Tout signal périodique = valeur moyenne + fondamental (f₁) + harmoniques (n·f₁)</figcaption>
+      </figure>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-indigo-50 border-l-4 border-indigo-500 space-y-1.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-compass"></i> Méthode Examen (Bac Pro / BTS)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Identifier d’abord les symétries (pair ⇒ $b_n = 0$, impair ⇒ $a_n = 0$, demi-onde ⇒ rangs pairs nuls) avant tout calcul d’intégrale !</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation"></i> Piège Classique à Éviter
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">En régime déformant, le théorème de Parseval donne $I_{\text{eff}}^2 = I_0^2 + I_1^2 + I_2^2 + \dots$ (somme quadratique, jamais linéaire).</p>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="max-w-5xl mx-auto px-4 pt-12 pb-6 border-t border-slate-200 text-center text-xs text-slate-500 space-y-2">
     <p class="font-bold text-slate-700">Labo Maths Sciences • Enseignement Supérieur &amp; BTS Électrotechnique</p>
     <p>Ressources pédagogiques interactives Post-Bac en accès libre • Conçu pour la préparation aux épreuves du BTS.</p>
   </footer>
+    <script defer src="../../../../../assets/profpro-ui.js"></script>
 </body>
 </html>

@@ -4,22 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TP Numérique - Traceur de Bode & Laplace 60 FPS - BTS Électrotechnique</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 900: '#14532d' }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            heading: ['Outfit', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="../../../../../assets/tailwind.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
@@ -38,6 +23,10 @@
       .card-shadow { box-shadow: none; border: 1px solid #ccc; }
     }
   </style>
+    <link rel="stylesheet" href="../../../../../assets/profpro-ui.css">
+  <meta name="description" content="TP Numérique - Traceur de Bode &amp; Laplace 60 FPS - BTS Électrotechnique — Cours, exercices, TP 60 FPS et sujets CCF gratuits en Maths-Sciences (BTS &amp; Post-Bac) conformes au programme officiel sur profpro-mathsciences.fr.">
+  <link rel="canonical" href="https://www.profpro-mathsciences.fr/ressources/postbac/bts-elt/maths/transformee-laplace-asservissements/tp.html">
+  <script type="application/ld+json" data-seo-p21="1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.profpro-mathsciences.fr/"},{"@type":"ListItem","position":2,"name":"BTS & Post-Bac","item":"https://www.profpro-mathsciences.fr/bts-postbac.html"},{"@type":"ListItem","position":3,"name":"TP Numérique - Traceur de Bode & Laplace 60 FPS - BTS Électrotechnique","item":"https://www.profpro-mathsciences.fr/ressources/postbac/bts-elt/maths/transformee-laplace-asservissements/tp.html"}]}</script>
 </head>
 <body class="text-slate-800 bg-slate-50 min-h-screen pb-20">
   <header class="bg-slate-900 text-white sticky top-0 z-50 border-b border-slate-800 shadow-md">
@@ -61,88 +50,187 @@
       </nav>
     </div>
   </header>
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-10">
-
-    <div class="text-center space-y-3">
-      <span class="bg-purple-100 text-purple-900 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-widest border border-purple-200">Laboratoire Virtuel BTS</span>
-      <h1 class="text-4xl md:text-5xl font-extrabold font-heading text-slate-900 tracking-tight">Traceur de Diagrammes de Bode &amp; Réponse Laplace 60 FPS</h1>
-      <p class="text-slate-500 text-sm max-w-2xl mx-auto font-medium">Analyse fréquentielle du Gain (dB) et de la Phase (deg) et réponse indicielle temporelle simultanée.</p>
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <div class="text-center space-y-2.5">
+      <span class="inline-flex items-center gap-2 bg-purple-100 text-purple-900 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-widest border border-purple-200">
+        <i class="fa-solid fa-flask"></i> BTS Électrotechnique • Laplace & Bode
+      </span>
+      <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-slate-900 tracking-tight">TP Numérique : Fonction de Transfert H(p) & Diagramme de Bode</h2>
+      <p class="text-slate-600 text-xs sm:text-sm max-w-3xl mx-auto font-medium">Lien entre pôles dans le plan de Laplace, réponse indicielle temporelle s(t) et résonance fréquentielle sur le diagramme de Bode en dB.</p>
     </div>
 
-    <div class="bg-white rounded-3xl p-6 md:p-8 card-shadow border border-slate-200 space-y-6">
-      <div class="flex flex-col md:flex-row items-center justify-between border-b border-slate-100 pb-4 gap-4">
+    <section class="bg-white rounded-3xl p-5 md:p-7 card-shadow border border-slate-200 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-purple-600 text-white font-bold flex items-center justify-center text-lg"><i class="fa-solid fa-diagram-project"></i></div>
+          <div class="w-10 h-10 rounded-2xl bg-purple-600 text-white font-bold flex items-center justify-center text-lg"><i class="fa-solid fa-sliders"></i></div>
           <div>
-            <h2 class="text-xl font-bold font-heading text-slate-900">Bode Plotter &amp; Réponse Indicielle Temporelle</h2>
-            <p class="text-xs text-slate-500 font-medium">Banc virtuel de transfert HTML5 Canvas</p>
+            <h3 class="text-lg font-bold font-heading text-slate-900">Banc d’Essai Interactif 60 FPS</h3>
+            <p class="text-xs text-slate-500 font-medium">Faites varier les paramètres industriels et relevez vos mesures expérimentales.</p>
           </div>
         </div>
-        <button onclick="window.print()" class="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 no-print"><i class="fa-solid fa-file-pdf mr-1"></i> Imprimer le Compte-Rendu</button>
+        <span class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold self-start sm:self-auto">
+          <i class="fa-solid fa-circle-dot mr-1 animate-pulse"></i> Simulation Temps Réel
+        </span>
       </div>
 
-      <!-- CANVAS -->
-      <div class="relative rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-950">
-        <canvas id="simCanvas" width="800" height="350" class="w-full h-auto block"></canvas>
+      <div class="relative rounded-2xl overflow-hidden border border-slate-800 shadow-xl bg-slate-950">
+        <canvas id="simCanvas" width="840" height="360" class="w-full h-auto block"></canvas>
       </div>
 
-      <!-- DASHBOARD VALUES -->
       <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-center">
+        
         <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-          <span class="block text-xs font-bold text-slate-400 uppercase">Gain Statique K</span>
-          <span class="text-lg md:text-xl font-extrabold text-indigo-600 font-heading" id="resI">10.0</span>
+          <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">Gain statique K</span>
+          <span class="text-base md:text-lg font-extrabold text-indigo-600 font-heading" id="res1">--</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-          <span class="block text-xs font-bold text-slate-400 uppercase">Constante τ</span>
-          <span class="text-lg md:text-xl font-extrabold text-emerald-600 font-heading" id="resP">0.10 s</span>
+          <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">Amortissement ζ</span>
+          <span class="text-base md:text-lg font-extrabold text-emerald-600 font-heading" id="res2">--</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-          <span class="block text-xs font-bold text-slate-400 uppercase">Coupure ωc</span>
-          <span class="text-lg md:text-xl font-extrabold text-amber-600 font-heading" id="resQ">10 rad/s</span>
+          <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">Temps tr 5%</span>
+          <span class="text-base md:text-lg font-extrabold text-amber-600 font-heading" id="res3">--</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-          <span class="block text-xs font-bold text-slate-400 uppercase">Gain Max GdB</span>
-          <span class="text-lg md:text-xl font-extrabold text-sky-600 font-heading" id="resS">20 dB</span>
+          <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">Dépassement D%</span>
+          <span class="text-base md:text-lg font-extrabold text-sky-600 font-heading" id="res4">--</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 col-span-2 md:col-span-1">
-          <span class="block text-xs font-bold text-slate-400 uppercase">Pente Haute Fréq.</span>
-          <span class="text-lg md:text-xl font-extrabold text-purple-600 font-heading" id="resCos">-20 dB/dec</span>
+          <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide">Gain BF (dB)</span>
+          <span class="text-base md:text-lg font-extrabold text-purple-600 font-heading" id="res5">--</span>
         </div>
       </div>
-    </div>
 
-    <script>
-      function drawSim() {
-        const cv = document.getElementById('simCanvas'); if(!cv) return;
-        const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,cv.width,cv.height);
+      <div class="space-y-3 pt-2 border-t border-slate-100 no-print">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          
+  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+    <div class="flex justify-between text-xs font-bold"><label for="sl-1" class="text-slate-600">Gain statique K</label><span id="val-1" class="text-emerald-600">1</span></div>
+    <input id="sl-1" type="range" min="0.5" max="5" step="0.1" value="1" class="w-full accent-emerald-600">
+  </div>
+  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+    <div class="flex justify-between text-xs font-bold"><label for="sl-2" class="text-slate-600">Amortissement ζ</label><span id="val-2" class="text-amber-600">0.45</span></div>
+    <input id="sl-2" type="range" min="0.1" max="2" step="0.05" value="0.45" class="w-full accent-amber-600">
+  </div>
+  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+    <div class="flex justify-between text-xs font-bold"><label for="sl-3" class="text-slate-600">Pulsation ω₀</label><span id="val-3" class="text-sky-600">10 rad/s</span></div>
+    <input id="sl-3" type="range" min="2" max="50" step="1" value="10" class="w-full accent-sky-600">
+  </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" id="btn-record" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm"><i class="fa-solid fa-thumbtack mr-1.5"></i> Relever la mesure</button>
+          <button type="button" id="btn-csv-log" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200"><i class="fa-solid fa-file-csv mr-1"></i> Exporter CSV</button>
+          <button type="button" id="btn-clear-log" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold border border-slate-200"><i class="fa-solid fa-trash mr-1"></i> Vider</button>
+        </div>
+      </div>
+    </section>
 
-        const K = 10, tau = 0.1, wc = 1/tau;
+    <section class="bg-white rounded-3xl p-5 md:p-7 card-shadow border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold font-heading text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-table text-indigo-600"></i> Tableau de Relevé de Mesures
+        </h3>
+        <span id="tp-measure-count" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-extrabold">0 relevé</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200">
+              <th class="px-3 py-2 text-left text-[11px] font-extrabold text-slate-500 uppercase">N°</th>
+              <th class="px-3 py-2 text-left text-[11px] font-extrabold text-slate-600 uppercase">Gain K</th><th class="px-3 py-2 text-left text-[11px] font-extrabold text-slate-600 uppercase">Amort. ζ</th><th class="px-3 py-2 text-left text-[11px] font-extrabold text-slate-600 uppercase">ω₀ (rad/s)</th><th class="px-3 py-2 text-left text-[11px] font-extrabold text-slate-600 uppercase">tr 5% (s)</th><th class="px-3 py-2 text-left text-[11px] font-extrabold text-slate-600 uppercase">Dépassement %</th>
+            </tr>
+          </thead>
+          <tbody id="tp-measure-tbody"></tbody>
+        </table>
+      </div>
+      <p id="tp-measure-empty" class="text-center text-xs text-slate-400 py-4 font-medium">
+        Cliquez sur <strong>Relever la mesure</strong> ci-dessus pour consigner vos essais dans le tableau.
+      </p>
+    </section>
 
-        // Draw Bode Gain Curve
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
-        for(let x=0; x<cv.width; x++) {
-          const logW = (x / cv.width) * 4 - 1; // 10^-1 to 10^3
-          const w = Math.pow(10, logW);
-          const GdB = 20 * Math.log10(K / Math.sqrt(1 + (w*tau)*(w*tau)));
-          const y = 180 - (GdB / 40) * 120;
-          if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-        }
-        ctx.stroke();
+    <section class="bg-white rounded-3xl p-5 md:p-7 card-shadow border border-slate-200 space-y-4">
+      <h3 class="text-lg font-bold font-heading text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+        <i class="fa-solid fa-list-check text-purple-600"></i> Protocole de Manipulation (Post-Bac)
+      </h3>
+      <ol class="space-y-3">
+        
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">Régler $K = 1{,}0$, $\omega_0 = 10\text{ rad/s}$ et relever $t_{r5\%}$ et $D\%$ pour $\zeta = 0{,}2$, $0{,}7$ et $1{,}2$.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">Observer le pic de résonance sur le diagramme de Bode à droite lorsque $\zeta < 0{,}707$.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">Doubler $\omega_0$ ($20\text{ rad/s}$) et constater l’effet sur la rapidité $t_{r5\%}$ et la bande passante.</span>
+          </li>
+      </ol>
+    </section>
 
-        document.getElementById('resI').innerText = K.toFixed(1);
-        document.getElementById('resP').innerText = tau.toFixed(2) + ' s';
-        document.getElementById('resQ').innerText = wc.toFixed(0) + ' rad/s';
-        document.getElementById('resS').innerText = (20*Math.log10(K)).toFixed(1) + ' dB';
-        document.getElementById('resCos').innerText = '-20 dB/dec';
-      }
-      window.addEventListener('load', drawSim);
-    </script>
-
+    <section class="bg-white rounded-3xl p-5 md:p-7 card-shadow border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold font-heading text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-emerald-600"></i> Exploitation &amp; Questions d’Examen
+        </h3>
+        <span class="text-[11px] font-bold text-slate-400">Corrigés pilotables via Mode Prof</span>
+      </div>
+      <div class="space-y-3.5">
+        
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <p class="text-xs sm:text-sm font-bold text-slate-800"><span class="text-indigo-600 mr-1">Q1.</span> Pour quelle valeur optimale d’amortissement $\zeta$ obtient-on le temps de réponse le plus rapide avec un très faible dépassement ($< 5\%$) ?</p>
+            <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold shrink-0">C2</span>
+          </div>
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="no-print px-3 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold transition-colors">
+            <i class="fa-solid fa-key mr-1"></i> Voir le corrigé
+          </button>
+          <div class="hidden p-3 rounded-xl bg-emerald-50 border-l-4 border-emerald-500 text-xs text-emerald-950 font-medium leading-relaxed" data-pp-solution="1">
+            <strong class="text-emerald-800">Corrigé :</strong> Autour de $\zeta = 0{,}707 = \sqrt{2}/2$ (amortissement de Butterworth) : pas de pic de résonance en Bode et dépassement minimal ($4{,}3\%$).
+          </div>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <p class="text-xs sm:text-sm font-bold text-slate-800"><span class="text-indigo-600 mr-1">Q2.</span> Calculer le gain basse fréquence en décibels $G_{\text{dB}} = 20\log(K)$ pour $K = 2{,}0$.</p>
+            <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold shrink-0">C3</span>
+          </div>
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="no-print px-3 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold transition-colors">
+            <i class="fa-solid fa-key mr-1"></i> Voir le corrigé
+          </button>
+          <div class="hidden p-3 rounded-xl bg-emerald-50 border-l-4 border-emerald-500 text-xs text-emerald-950 font-medium leading-relaxed" data-pp-solution="1">
+            <strong class="text-emerald-800">Corrigé :</strong> $20\log(2) \approx +6{,}0\text{ dB}$.
+          </div>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <p class="text-xs sm:text-sm font-bold text-slate-800"><span class="text-indigo-600 mr-1">Q3.</span> Quelle est la pente asymptotique en haute fréquence d’un système du 2nd ordre en Bode ?</p>
+            <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold shrink-0">C4</span>
+          </div>
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="no-print px-3 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold transition-colors">
+            <i class="fa-solid fa-key mr-1"></i> Voir le corrigé
+          </button>
+          <div class="hidden p-3 rounded-xl bg-emerald-50 border-l-4 border-emerald-500 text-xs text-emerald-950 font-medium leading-relaxed" data-pp-solution="1">
+            <strong class="text-emerald-800">Corrigé :</strong> $-40\text{ dB/décade}$ (soit $-20\text{ dB/décade}$ par ordre au dénominateur).
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="max-w-5xl mx-auto px-4 pt-12 pb-6 border-t border-slate-200 text-center text-xs text-slate-500 space-y-2">
-    <p class="font-bold text-slate-700">Labo Maths Sciences • Enseignement Supérieur &amp; BTS Électrotechnique</p>
-    <p>Ressources pédagogiques interactives Post-Bac en accès libre • Conçu pour la préparation aux épreuves du BTS.</p>
+
+  <footer class="max-w-5xl mx-auto px-4 pt-8 pb-6 border-t border-slate-200 text-center text-xs text-slate-500 space-y-1">
+    <p class="font-bold text-slate-700">ProfPro Maths-Sciences • Enseignement Supérieur, BTS, CS &amp; FCIL</p>
+    <p>Bancs d’essai numériques interactifs en accès libre • Exportables en CSV et Word (.doc).</p>
   </footer>
+
+  <script src="../../../../../assets/tp-postbac.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PostBacTP && window.PostBacTP.Sims['laplace']) {
+        window.PostBacTP.Sims['laplace']();
+      }
+    });
+  </script>
+  <script defer src="../../../../../assets/profpro-ui.js"></script>
 </body>
 </html>

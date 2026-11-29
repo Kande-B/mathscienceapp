@@ -1,0 +1,727 @@
+/* ==========================================================================
+   PROFPRO-MATHSCIENCES.FR — Module UI Unifié (P11, P12, P13, P14)
+   - P11 : Barre de navigation, Fil d'Ariane, Séquences Précédente / Suivante
+   - P12 : Mode Sombre universel haute lisibilité + OpenDyslexic
+   - P13 : Mode Prof (Vidéoprojection, Minuteur rituel, Corrigés, Impression
+           Élève vs Corrigé, Export Word .doc modifiable)
+   - P14 : Suivi de progression élève local (RGPD, 0 serveur)
+   ========================================================================== */
+
+:root {
+  --pp-bar-h: 46px;
+  --pp-bg: rgba(15, 23, 42, 0.96);
+  --pp-border: rgba(51, 65, 85, 0.9);
+  --pp-text: #f1f5f9;
+  --pp-muted: #94a3b8;
+  --pp-accent: #6366f1;
+  --pp-accent-hover: #4f46e5;
+  --pp-emerald: #10b981;
+}
+
+/* ---------- P11 : BARRE SUPÉRIEURE UNIFIÉE ---------- */
+#pp-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--pp-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--pp-border);
+  color: var(--pp-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+  box-shadow: 0 2px 12px rgba(2, 6, 23, 0.25);
+}
+
+#pp-topbar * {
+  box-sizing: border-box;
+}
+
+.pp-topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6px 12px;
+  min-height: var(--pp-bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pp-left, .pp-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pp-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff !important;
+  font-weight: 800;
+  text-decoration: none !important;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+.pp-home-link:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.pp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--pp-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.pp-breadcrumb a {
+  color: #cbd5e1 !important;
+  text-decoration: none !important;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.pp-breadcrumb a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff !important;
+}
+.pp-bc-sep {
+  color: #475569;
+  font-size: 10px;
+}
+.pp-bc-current {
+  color: #a5b4fc;
+  font-weight: 700;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(71, 85, 105, 0.8);
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+  white-space: nowrap;
+}
+.pp-btn:hover {
+  background: rgba(51, 65, 85, 0.95);
+  border-color: #818cf8;
+  color: #ffffff;
+}
+.pp-btn.pp-active {
+  background: #4f46e5;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+.pp-btn-done {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}
+.pp-btn-done.pp-completed {
+  background: #059669;
+  border-color: #10b981;
+  color: #ffffff;
+}
+.pp-btn-prof {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+}
+.pp-btn-prof.pp-active {
+  background: #d97706;
+  border-color: #f59e0b;
+  color: #ffffff;
+}
+
+/* Éviter tout chevauchement avec l'ancien <header class="sticky top-0"> des pages ressources */
+body.pp-ui-ready > header.sticky,
+body.pp-ui-ready > header[class*="sticky"] {
+  position: relative !important;
+  top: 0 !important;
+  z-index: 40 !important;
+}
+
+/* ---------- P13 : BARRE MODE PROFESSEUR ---------- */
+#pp-profbar {
+  background: linear-gradient(90deg, #1e1b4b, #0f172a 55%, #172554);
+  border-top: 1px solid rgba(99, 102, 241, 0.35);
+  padding: 7px 12px;
+  display: none;
+}
+#pp-profbar.pp-open {
+  display: block;
+}
+.pp-profbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pp-prof-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pp-prof-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+  margin-right: 4px;
+}
+.pp-btn-word {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #bae6fd;
+}
+.pp-btn-word:hover {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.pp-btn-print-student {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+.pp-btn-print-teacher {
+  border-color: rgba(251, 113, 133, 0.5);
+  color: #fecdd3;
+}
+
+/* Minuteur Rituel flottant */
+#pp-timer-widget {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 950;
+  background: #0f172a;
+  color: #ffffff;
+  border: 2px solid #6366f1;
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: 0 20px 40px rgba(2, 6, 23, 0.55);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-width: 225px;
+  display: none;
+}
+#pp-timer-widget.pp-open {
+  display: block;
+}
+#pp-timer-widget.pp-warning {
+  border-color: #f43f5e;
+  animation: ppPulseBorder 1s ease-in-out infinite;
+}
+@keyframes ppPulseBorder {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+}
+.pp-timer-display {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 34px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.04em;
+  margin: 4px 0 8px;
+  color: #38bdf8;
+}
+#pp-timer-widget.pp-warning .pp-timer-display {
+  color: #fb7185;
+}
+.pp-timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* ---------- P13 : MODE VIDÉOPROJECTION ---------- */
+html.pp-projection {
+  font-size: 122%;
+}
+html.pp-projection main {
+  max-width: 96% !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+html.pp-projection p,
+html.pp-projection li,
+html.pp-projection td,
+html.pp-projection th {
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+}
+
+/* ---------- P11 & P14 : PIED DE PAGE NAVIGATION + VALIDATION ÉLÈVE ---------- */
+#pp-bottom-nav {
+  max-width: 1024px;
+  margin: 2.5rem auto 1rem;
+  padding: 0 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.pp-completion-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  margin-bottom: 16px;
+}
+.pp-completion-card.pp-is-done {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+.pp-completion-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: #0f172a;
+  margin: 0 0 3px;
+}
+.pp-completion-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+.pp-completion-cta {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: #059669;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s, transform 0.12s;
+}
+.pp-completion-cta:hover {
+  background: #047857;
+  transform: translateY(-1px);
+}
+.pp-seq-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 680px) {
+  .pp-seq-nav {
+    grid-template-columns: 1fr;
+  }
+  .pp-bc-current {
+    max-width: 150px;
+  }
+}
+.pp-seq-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  text-decoration: none !important;
+  color: #0f172a !important;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.pp-seq-link:hover {
+  border-color: #6366f1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.1);
+}
+.pp-seq-link.pp-seq-center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+.pp-seq-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6366f1;
+}
+.pp-seq-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- P17 : BARRE CHALLENGE CHRONO SUR LES 110 PAGES AUTOMATISMES ---------- */
+#pp-auto-chrono {
+  background: linear-gradient(135deg, #1e1b4b, #0f172a 60%, #172554);
+  color: #f8fafc;
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  border-radius: 20px;
+  padding: 14px 18px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+#pp-auto-chrono.pp-warn {
+  border-color: #f43f5e;
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.25);
+}
+.pp-ac-clock {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 26px;
+  font-weight: 900;
+  color: #38bdf8;
+  min-width: 82px;
+  text-align: center;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  padding: 4px 10px;
+}
+#pp-auto-chrono.pp-warn .pp-ac-clock {
+  color: #fb7185;
+  border-color: #f43f5e;
+}
+.pp-ac-best {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.pp-ac-gen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #ffffff !important;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.pp-ac-gen:hover {
+  filter: brightness(1.08);
+}
+
+/* Toast discret */
+#pp-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #4f46e5;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 990;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#pp-toast.pp-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- P12 : OPENDYSLEXIC UNIVERSEL ---------- */
+body.font-dyslexic,
+body.font-dyslexic h1,
+body.font-dyslexic h2,
+body.font-dyslexic h3,
+body.font-dyslexic h4,
+body.font-dyslexic p,
+body.font-dyslexic li,
+body.font-dyslexic td,
+body.font-dyslexic th,
+body.font-dyslexic .font-heading {
+  font-family: 'OpenDyslexicRegular', 'OpenDyslexic', 'Inter', sans-serif !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.1em !important;
+  line-height: 1.75 !important;
+}
+
+/* ---------- P12 : MODE SOMBRE UNIVERSEL (677 pages claires, sans toucher les 4 TP déjà sombres) ---------- */
+html.profpro-dark:not([data-pp-native-dark="1"]) body {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+html.profpro-dark:not([data-pp-native-dark="1"]) .bg-white,
+html.profpro-dark:not([data-pp-native-dark="1"]) .bg-slate-50,
+html.profpro-dark:not([data-pp-native-dark="1"]) .bg-gray-50,
+html.profpro-dark:not([data-pp-native-dark="1"]) .pp-completion-card,
+html.profpro-dark:not([data-pp-native-dark="1"]) .pp-seq-link {
+  background-color: #111c33 !important;
+  color: #e2e8f0 !important;
+  border-color: #26344d !important;
+}
+
+html.profpro-dark:not([data-pp-native-dark="1"]) .bg-slate-100,
+html.profpro-dark:not([data-pp-native-dark="1"]) .bg-slate-200,
+html.profpro-dark:not([data-pp-native-dark="1"]) .bg-gray-100,
+html.profpro-dark:not([data-pp-native-dark="1"]) .bg-gray-200 {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+html.profpro-dark:not([data-pp-native-dark="1"]) .pp-completion-card.pp-is-done {
+  background-color: rgba(6, 78, 59, 0.35) !important;
+  border-color: #10b981 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) .pp-seq-link.pp-seq-center {
+  background-color: rgba(49, 46, 129, 0.35) !important;
+  border-color: #4f46e5 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) .pp-completion-title,
+html.profpro-dark:not([data-pp-native-dark="1"]) .pp-seq-title {
+  color: #f1f5f9 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) .pp-completion-sub {
+  color: #94a3b8 !important;
+}
+
+/* Textes sombres -> clairs */
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-slate-900,
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-slate-800,
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-gray-900,
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-gray-800,
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-black {
+  color: #f1f5f9 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-slate-700,
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-slate-600,
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-gray-700,
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-slate-500,
+html.profpro-dark:not([data-pp-native-dark="1"]) .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* Bordures claires -> sombres */
+html.profpro-dark:not([data-pp-native-dark="1"]) .border-slate-100,
+html.profpro-dark:not([data-pp-native-dark="1"]) .border-slate-200,
+html.profpro-dark:not([data-pp-native-dark="1"]) .border-slate-300,
+html.profpro-dark:not([data-pp-native-dark="1"]) .border-gray-200 {
+  border-color: #26344d !important;
+}
+
+/* Encadrés pédagogiques & teintes pastel -> surfaces sombres riches */
+html.profpro-dark:not([data-pp-native-dark="1"]) .definition-box,
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-blue-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-sky-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-cyan-50"] {
+  background-color: rgba(14, 116, 144, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+  color: #e0f2fe !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) .propriete-box,
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-emerald-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-green-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-teal-50"] {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #d1fae5 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) .methode-box,
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-indigo-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-purple-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-violet-50"] {
+  background-color: rgba(99, 102, 241, 0.16) !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+  color: #e0e7ff !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) .exemple-box,
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-amber-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-yellow-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-orange-50"] {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+  color: #fef3c7 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-red-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-rose-50"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-pink-50"] {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+  color: #ffe4e6 !important;
+}
+
+/* Badges pastel (bg-*-100) + textes colorés foncés (text-*-800/900) */
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-blue-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-sky-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-indigo-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-emerald-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-green-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-amber-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-yellow-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-red-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-rose-100"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="bg-purple-100"] {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+  border-color: #334155 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-blue-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-blue-8"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-sky-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-sky-8"] { color: #7dd3fc !important; }
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-indigo-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-indigo-8"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-purple-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-purple-8"] { color: #c4b5fd !important; }
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-emerald-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-emerald-8"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-green-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-green-8"] { color: #6ee7b7 !important; }
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-amber-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-amber-8"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-yellow-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-yellow-8"] { color: #fde68a !important; }
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-red-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-red-8"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-rose-9"],
+html.profpro-dark:not([data-pp-native-dark="1"]) [class*="text-rose-8"] { color: #fda4af !important; }
+
+/* Garder les schémas SVG techniques 100 % lisibles (lignes noires) sur fond clair subtil en mode sombre */
+html.profpro-dark:not([data-pp-native-dark="1"]) main svg:not(.pp-ui-svg),
+html.profpro-dark:not([data-pp-native-dark="1"]) section svg:not(.pp-ui-svg) {
+  background-color: #f8fafc !important;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+/* Inputs & tableaux en mode sombre */
+html.profpro-dark:not([data-pp-native-dark="1"]) input,
+html.profpro-dark:not([data-pp-native-dark="1"]) select,
+html.profpro-dark:not([data-pp-native-dark="1"]) textarea {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+html.profpro-dark:not([data-pp-native-dark="1"]) table th,
+html.profpro-dark:not([data-pp-native-dark="1"]) table td {
+  border-color: #334155 !important;
+}
+
+/* ---------- P13 : EN-TÊTE D'IMPRESSION A4 & CONTRÔLE ÉLÈVE vs CORRIGÉ ---------- */
+#pp-print-header {
+  display: none;
+}
+
+@media print {
+  #pp-topbar,
+  #pp-profbar,
+  #pp-timer-widget,
+  #pp-bottom-nav,
+  #pp-auto-chrono,
+  #pp-toast,
+  .pp-no-print {
+    display: none !important;
+  }
+
+  /* Toujours imprimer sur papier blanc + encre noire, même si le mode sombre était actif */
+  html.profpro-dark body,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  html.profpro-dark .bg-white,
+  html.profpro-dark .bg-slate-50,
+  html.profpro-dark section,
+  html.profpro-dark article {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* En-tête Élève / Corrigé affiché uniquement à l'impression déclenchée par Mode Prof */
+  body.pp-print-student #pp-print-header,
+  body.pp-print-teacher #pp-print-header {
+    display: block !important;
+    border: 1.5px solid #1e293b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 0 auto 16px;
+    max-width: 100%;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 11pt;
+    color: #0f172a;
+    background: #ffffff !important;
+  }
+
+  /* Mode Impression FICHE ÉLÈVE : masque ABSOLUMENT tous les corrigés */
+  body.pp-print-student .print-correction,
+  body.pp-print-student .solution-block,
+  body.pp-print-student .eval-correction,
+  body.pp-print-student [data-pp-solution="1"],
+  body.pp-print-student details > *:not(summary) {
+    display: none !important;
+  }
+
+  /* Mode Impression CORRIGÉ PROF : force TOUS les corrigés visibles */
+  body.pp-print-teacher .print-correction,
+  body.pp-print-teacher .solution-block,
+  body.pp-print-teacher .eval-correction,
+  body.pp-print-teacher [data-pp-solution="1"] {
+    display: block !important;
+    visibility: visible !important;
+    border-left: 4px solid #059669 !important;
+    background: #f0fdf4 !important;
+    padding: 8px 12px !important;
+    margin-top: 6px !important;
+  }
+}

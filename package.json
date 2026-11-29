@@ -16,7 +16,10 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "build": "echo 'Build frontend assets (future Vite/React migration)'",
+    "serve": "node scripts/dev-server.js",
+    "audit": "node scripts/audit-site.js",
+    "build:css": "npx --yes tailwindcss@3.4.17 -i assets/tailwind-input.css -o assets/tailwind.min.css --minify",
+    "build": "npm run build:css && npm run audit",
     "dist:win": "electron-builder --win --x64",
     "dist:win:portable": "electron-builder --win portable --x64",
     "dist:win:installer": "electron-builder --win nsis --x64",

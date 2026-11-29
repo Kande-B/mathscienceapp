@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur d'Automatismes Infinis • Maths-Sciences Lycée Pro | ProfPro</title>
+  <meta name="description" content="Générateur infini d'exercices d'automatismes paramétrés pour la voie professionnelle (3PM, CAP, Bac Pro) : Mode Chrono Élève, Vidéoprojection Classe et Export Word (.doc) Sujet A/B.">
+  <link rel="canonical" href="https://www.profpro-mathsciences.fr/automatismes.html">
+  <link rel="stylesheet" href="assets/tailwind.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic-regular.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Outfit', sans-serif; }
+    body.font-dyslexic, body.font-dyslexic * {
+      font-family: 'OpenDyslexicRegular', 'OpenDyslexic', 'Inter', sans-serif !important;
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+    }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+      body.print-student .ag-solution { display: none !important; }
+      body.print-teacher .ag-solution { display: block !important; }
+      body.print-student .ag-answer-blank { display: block !important; }
+      body.print-teacher .ag-answer-blank { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 transition-colors" title="Retour à l'accueil">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center text-white text-xl shadow-lg shadow-amber-500/20">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div>
+          <h1 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            Automatismes Infinis
+            <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Spécial LP</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">12 thèmes aléatoires • Chrono Élève • Vidéoprojection • Word (.doc)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="labo/index.html" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors">
+          <i class="fa-solid fa-flask mr-1"></i> Labo TP
+        </a>
+        <button type="button" onclick="toggleDys()" id="ag-dys-btn" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold" title="Police OpenDyslexic">Aa Dys</button>
+        <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 flex items-center justify-center" title="Mode Clair / Sombre">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex-1 w-full space-y-6">
+
+    <!-- CONFIGURATEUR DE SÉRIE -->
+    <section class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div class="space-y-1">
+          <h2 class="text-xl font-extrabold font-heading text-slate-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Configurer ma série d’automatismes
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Chaque clic sur <strong>Nouvelle série</strong> génère des énoncés inédits avec leurs corrections détaillées étape par étape (idéal Sujets A / B anti-triche).</p>
+        </div>
+        <!-- Mode Switcher -->
+        <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl shrink-0">
+          <button type="button" id="tab-student" onclick="setMode('student')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all">🎯 Mode Élève</button>
+          <button type="button" id="tab-project" onclick="setMode('project')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">📽️ Vidéoprojection Prof</button>
+        </div>
+      </div>
+
+      <!-- Préréglages par Niveau -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Niveau :</span>
+        <button type="button" onclick="selectLevel('all')" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white" data-lvl="all">Tous (12 thèmes)</button>
+        <button type="button" onclick="selectLevel('3pm')" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-lvl="3pm">3ème Prépa-Métiers</button>
+        <button type="button" onclick="selectLevel('cap')" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-lvl="cap">CAP</button>
+        <button type="button" onclick="selectLevel('seconde')" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-lvl="seconde">Seconde Pro</button>
+        <button type="button" onclick="selectLevel('premiere')" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-lvl="premiere">Première Pro</button>
+        <button type="button" onclick="selectLevel('terminale')" class="lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-lvl="terminale">Terminale Pro</button>
+      </div>
+
+      <!-- Sélection fine des 12 thèmes -->
+      <div id="theme-chips" class="flex flex-wrap gap-2"></div>
+
+      <!-- Paramètres + Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+            Questions :
+            <select id="ag-count" onchange="newSeries()" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold">
+              <option value="5">5 questions (Rituel rapide)</option>
+              <option value="8" selected>8 questions (Standard LP)</option>
+              <option value="10">10 questions (Épreuve Bac Pro)</option>
+            </select>
+          </label>
+          <label class="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+            Chrono :
+            <select id="ag-duration" onchange="setChronoDuration(+this.value)" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold">
+              <option value="180">3 min</option>
+              <option value="300" selected>5 min</option>
+              <option value="600">10 min</option>
+            </select>
+          </label>
+          <button type="button" onclick="newSeries()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-extrabold shadow-md shadow-amber-500/20 transition-all">
+            <i class="fa-solid fa-shuffle mr-1.5"></i> Générer une nouvelle série
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="printSheet('student')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold border border-slate-200 dark:border-slate-700"><i class="fa-solid fa-print text-emerald-500 mr-1"></i> PDF Élève</button>
+          <button type="button" onclick="printSheet('teacher')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold border border-slate-200 dark:border-slate-700"><i class="fa-solid fa-print text-rose-500 mr-1"></i> PDF Corrigé</button>
+          <button type="button" onclick="exportDoc('student')" class="px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800"><i class="fa-solid fa-file-word mr-1"></i> Word Élève</button>
+          <button type="button" onclick="exportDoc('teacher')" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold border border-indigo-200 dark:border-indigo-800"><i class="fa-solid fa-file-word mr-1"></i> Word Corrigé</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRE CHRONO & SCORE EN DIRECT -->
+    <section id="ag-chrono-bar" class="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/40 shadow-lg flex items-center justify-between gap-4 flex-wrap no-print">
+      <div class="flex items-center gap-4 flex-wrap">
+        <div id="ag-clock" class="font-mono text-3xl sm:text-4xl font-extrabold text-sky-400 bg-slate-950/80 border border-sky-500/40 px-4 py-1.5 rounded-2xl min-w-[116px] text-center">05:00</div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="ag-play-btn" onclick="toggleChrono()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm">▶ Démarrer le chrono</button>
+          <button type="button" onclick="resetChrono()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">↺ Reset</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <span id="ag-record-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">🏆 Meilleur score : —</span>
+        <span id="ag-live-score" class="px-3 py-1.5 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold">Série en cours</span>
+      </div>
+    </section>
+
+    <!-- EN-TÊTE D'IMPRESSION A4 (visible uniquement à l'impression) -->
+    <div id="ag-print-header" class="hidden print:block border-2 border-slate-800 rounded-xl p-4 mb-4">
+      <div class="flex justify-between font-bold text-sm border-b border-slate-300 pb-2 mb-2">
+        <span id="ag-print-title">Rituel Automatismes — Lycée Professionnel</span>
+        <span>profpro-mathsciences.fr</span>
+      </div>
+      <div class="flex justify-between text-xs gap-4" id="ag-print-student-row">
+        <span><strong>Nom :</strong> ______________________</span>
+        <span><strong>Prénom :</strong> ____________________</span>
+        <span><strong>Classe :</strong> __________</span>
+        <span><strong>Note :</strong> ____ / <span id="ag-print-total">8</span></span>
+      </div>
+    </div>
+
+    <!-- VUE 1 : MODE ÉLÈVE (SAISIE + AUTO-CORRECTION) -->
+    <section id="view-student" class="space-y-4">
+      <div id="student-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+        <div id="student-result-summary" class="text-sm font-bold text-slate-600 dark:text-slate-300">
+          Complète tes réponses ci-dessus (sans calculatrice si possible) puis clique sur <strong>Corriger ma série</strong>.
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="gradeAll()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-emerald-600/20">
+            <i class="fa-solid fa-check-double mr-1.5"></i> Corriger ma série
+          </button>
+          <button type="button" onclick="newSeries()" class="px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-md">
+            <i class="fa-solid fa-shuffle mr-1"></i> Nouvelle série
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 2 : MODE VIDÉOPROJECTION CLASSE (PROF) -->
+    <section id="view-project" class="hidden space-y-5 no-print">
+      <div class="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2">
+          <button type="button" id="proj-grid-btn" onclick="setProjectLayout('grid')" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">📋 Vue Grille (Tableau)</button>
+          <button type="button" id="proj-slide-btn" onclick="setProjectLayout('slide')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-extrabold">🎞️ Diaporama 1 par 1</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="proj-sol-btn" onclick="toggleProjectSolutions()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">👁️ Révéler les corrigés</button>
+          <button type="button" onclick="newSeries()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700">🎲 Tirage suivant</button>
+        </div>
+      </div>
+
+      <div id="project-board" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 no-print">
+    <p class="font-bold text-slate-700 dark:text-slate-300">ProfPro Maths-Sciences • Générateur d'Automatismes Infinis (12 thèmes officiels LP)</p>
+  </footer>
+
+  <script src="assets/automatismes-gen.js"></script>
+  <script>
+    const RECORD_KEY = 'profpro_autogen_best_v1';
+    let selectedThemes = new Set();
+    let currentSeries = [];
+    let currentMode = 'student';
+    let projectLayout = 'grid';
+    let projectSlideIdx = 0;
+    let projectShowSols = false;
+    let graded = false;
+    let activeLevelLabel = 'Tous niveaux';
+
+    // Chrono state
+    let durationSec = 300, leftSec = 300, chronoInt = null;
+
+    function toggleTheme() {
+      const d = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', d ? 'dark' : 'light');
+    }
+    function toggleDys() {
+      const a = document.body.classList.toggle('font-dyslexic');
+      localStorage.setItem('font-dyslexic', a ? '1' : '0');
+      document.getElementById('ag-dys-btn')?.classList.toggle('bg-emerald-600', a);
+      document.getElementById('ag-dys-btn')?.classList.toggle('text-white', a);
+    }
+
+    function renderThemeChips() {
+      const box = document.getElementById('theme-chips');
+      box.innerHTML = AutoGen.THEMES.map(t => {
+        const on = selectedThemes.has(t.id);
+        return `<button type="button" onclick="toggleThemeChip('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${on ? 'bg-indigo-50 dark:bg-indigo-950/70 border-indigo-500 text-indigo-700 dark:text-indigo-200' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-slate-400'}">
+          <span class="w-2 h-2 rounded-full ${t.subject === 'Maths' ? 'bg-indigo-500' : 'bg-emerald-500'}"></span>
+          ${t.label}
+        </button>`;
+      }).join('');
+    }
+
+    function toggleThemeChip(id) {
+      if (selectedThemes.has(id)) {
+        if (selectedThemes.size > 1) selectedThemes.delete(id);
+      } else {
+        selectedThemes.add(id);
+      }
+      renderThemeChips();
+      newSeries();
+    }
+
+    function selectLevel(lvl) {
+      const labels = { all: 'Tous niveaux', '3pm': '3ème Prépa-Métiers', cap: 'CAP', seconde: 'Seconde Bac Pro', premiere: 'Première Bac Pro', terminale: 'Terminale Bac Pro' };
+      activeLevelLabel = labels[lvl] || 'Lycée Pro';
+      document.querySelectorAll('.lvl-pill').forEach(b => {
+        const on = b.dataset.lvl === lvl;
+        b.className = on
+          ? 'lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white'
+          : 'lvl-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+      selectedThemes = new Set(
+        lvl === 'all' ? AutoGen.THEMES.map(t => t.id) : AutoGen.THEMES.filter(t => t.levels.includes(lvl)).map(t => t.id)
+      );
+      renderThemeChips();
+      newSeries();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('view-student').classList.toggle('hidden', mode !== 'student');
+      document.getElementById('view-project').classList.toggle('hidden', mode !== 'project');
+      document.getElementById('tab-student').className = mode === 'student'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all'
+        : 'px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 transition-all';
+      document.getElementById('tab-project').className = mode === 'project'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 shadow-sm transition-all'
+        : 'px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 transition-all';
+      renderProjectBoard();
+    }
+
+    function newSeries() {
+      const count = +document.getElementById('ag-count').value || 8;
+      currentSeries = AutoGen.generateSeries(Array.from(selectedThemes), count);
+      graded = false;
+      projectSlideIdx = 0;
+      projectShowSols = false;
+      document.getElementById('ag-print-total').textContent = String(count);
+      document.getElementById('ag-live-score').textContent = `${count} questions générées`;
+      document.getElementById('student-result-summary').innerHTML = 'Complète tes réponses ci-dessus (sans calculatrice si possible) puis clique sur <strong>Corriger ma série</strong>.';
+      renderStudentList();
+      renderProjectBoard();
+    }
+
+    function renderStudentList() {
+      const list = document.getElementById('student-questions-list');
+      list.innerHTML = currentSeries.map(q => `
+        <article id="qcard-${q.idx}" class="print-card p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold">Question ${q.idx}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${q.themeLabel}</span>
+            </div>
+            <p class="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">${q.questionHtml}</p>
+          </div>
+          <div class="space-y-2 pt-2">
+            <div class="flex items-center gap-2 no-print">
+              <input type="text" id="qinp-${q.idx}" onkeydown="if(event.key==='Enter') checkSingle(${q.idx})" placeholder="Ta réponse${q.unit ? ' (' + q.unit + ')' : ''}..." class="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+              ${q.unit ? `<span class="text-xs font-extrabold text-slate-500 dark:text-slate-400 shrink-0">${q.unit}</span>` : ''}
+              <button type="button" onclick="checkSingle(${q.idx})" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-xs font-bold border border-slate-200 dark:border-slate-700 transition-colors" title="Vérifier cette question">OK</button>
+            </div>
+            <p class="ag-answer-blank hidden text-xs text-slate-500 pt-2">Réponse : ___________________________________ ${q.unit || ''}</p>
+            <div id="qfb-${q.idx}" class="ag-solution hidden p-3 rounded-2xl text-xs leading-relaxed"></div>
+          </div>
+        </article>`).join('');
+    }
+
+    function checkSingle(idx) {
+      const q = currentSeries.find(x => x.idx === idx);
+      if (!q) return false;
+      const inp = document.getElementById('qinp-' + idx);
+      const fb = document.getElementById('qfb-' + idx);
+      const card = document.getElementById('qcard-' + idx);
+      const ok = AutoGen.checkAnswer(q, inp?.value || '');
+      const ansTxt = (typeof q.answer === 'number' ? AutoGen.fmtFr(q.answer, 3) : q.answer) + (q.unit ? ' ' + q.unit : '');
+      fb.className = ok
+        ? 'ag-solution p-3 rounded-2xl text-xs leading-relaxed bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+        : 'ag-solution p-3 rounded-2xl text-xs leading-relaxed bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200';
+      fb.innerHTML = `<div class="font-extrabold mb-1">${ok ? '✓ Bravo !' : '✕ Réponse attendue : ' + ansTxt}</div><div>${q.stepsHtml}</div>`;
+      card.classList.toggle('border-emerald-400', ok);
+      card.classList.toggle('border-rose-400', !ok);
+      return ok;
+    }
+
+    function gradeAll() {
+      stopChrono();
+      let score = 0;
+      currentSeries.forEach(q => { if (checkSingle(q.idx)) score++; });
+      graded = true;
+      const tot = currentSeries.length;
+      const pct = Math.round((score / tot) * 100);
+      document.getElementById('ag-live-score').textContent = `Score : ${score} / ${tot} (${pct}%)`;
+      document.getElementById('student-result-summary').innerHTML = pct >= 80
+        ? `<span class="text-emerald-600 dark:text-emerald-400 text-base">🎉 Excellent ! ${score} / ${tot} (${pct}%) — Automatismes maîtrisés !</span>`
+        : pct >= 50
+          ? `<span class="text-amber-600 dark:text-amber-400 text-base">👍 Bon début : ${score} / ${tot} (${pct}%). Relis les méthodes et tente une nouvelle série !</span>`
+          : `<span class="text-rose-600 dark:text-rose-400 text-base">💪 ${score} / ${tot} (${pct}%). Étudie les corrections détaillées ci-dessus puis recommence !</span>`;
+
+      try {
+        const prev = JSON.parse(localStorage.getItem(RECORD_KEY) || 'null');
+        if (!prev || pct >= prev.pct) {
+          localStorage.setItem(RECORD_KEY, JSON.stringify({ score, tot, pct, ts: Date.now() }));
+          renderRecord();
+        }
+      } catch (_) {}
+    }
+
+    function renderRecord() {
+      try {
+        const r = JSON.parse(localStorage.getItem(RECORD_KEY) || 'null');
+        const el = document.getElementById('ag-record-badge');
+        if (el) el.textContent = r ? `🏆 Meilleur score : ${r.score}/${r.tot} (${r.pct}%)` : '🏆 Meilleur score : aucun encore';
+      } catch (_) {}
+    }
+
+    // VIDÉOPROJECTION PROF
+    function setProjectLayout(lay) {
+      projectLayout = lay;
+      document.getElementById('proj-grid-btn').className = lay === 'grid' ? 'px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold' : 'px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-extrabold';
+      document.getElementById('proj-slide-btn').className = lay === 'slide' ? 'px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold' : 'px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-extrabold';
+      renderProjectBoard();
+    }
+
+    function toggleProjectSolutions() {
+      projectShowSols = !projectShowSols;
+      document.getElementById('proj-sol-btn').textContent = projectShowSols ? '🙈 Masquer les corrigés' : '👁️ Révéler les corrigés';
+      renderProjectBoard();
+    }
+
+    function moveSlide(delta) {
+      projectSlideIdx = (projectSlideIdx + delta + currentSeries.length) % currentSeries.length;
+      renderProjectBoard();
+    }
+
+    function renderProjectBoard() {
+      const board = document.getElementById('project-board');
+      if (!board || !currentSeries.length) return;
+      if (projectLayout === 'slide') {
+        const q = currentSeries[projectSlideIdx] || currentSeries[0];
+        const ansTxt = (typeof q.answer === 'number' ? AutoGen.fmtFr(q.answer, 3) : q.answer) + (q.unit ? ' ' + q.unit : '');
+        board.innerHTML = `
+          <div class="p-8 sm:p-12 rounded-3xl bg-slate-900 text-white border-2 border-indigo-500/60 shadow-2xl space-y-8">
+            <div class="flex items-center justify-between">
+              <span class="px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold">Question ${q.idx} / ${currentSeries.length}</span>
+              <span class="text-sm font-bold text-amber-400 uppercase tracking-wider">${q.themeLabel}</span>
+            </div>
+            <p class="text-2xl sm:text-4xl font-bold leading-snug">${q.questionHtml}</p>
+            ${projectShowSols ? `<div class="p-6 rounded-2xl bg-emerald-950/80 border-2 border-emerald-500 text-emerald-100 text-xl space-y-2"><div class="font-extrabold text-emerald-300">Réponse : ${ansTxt}</div><div class="text-lg">${q.stepsHtml}</div></div>` : ''}
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+              <button type="button" onclick="moveSlide(-1)" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-sm font-extrabold">← Précédente</button>
+              <span class="text-xs text-slate-400 font-bold">Astuce : flèches ← / → du clavier</span>
+              <button type="button" onclick="moveSlide(1)" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-sm font-extrabold">Suivante →</button>
+            </div>
+          </div>`;
+      } else {
+        board.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-5">${currentSeries.map(q => {
+          const ansTxt = (typeof q.answer === 'number' ? AutoGen.fmtFr(q.answer, 3) : q.answer) + (q.unit ? ' ' + q.unit : '');
+          return `<div class="p-6 rounded-3xl bg-slate-900 text-white border border-slate-700 space-y-3 shadow-lg">
+            <div class="flex items-center justify-between"><span class="px-3 py-1 rounded-lg bg-indigo-600 text-xs font-extrabold">Q${q.idx}</span><span class="text-xs font-bold text-amber-400">${q.themeLabel}</span></div>
+            <p class="text-lg sm:text-xl font-bold leading-snug">${q.questionHtml}</p>
+            ${projectShowSols ? `<div class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-500 text-emerald-200 text-sm"><strong class="text-emerald-300">Réponse : ${ansTxt}</strong><br>${q.stepsHtml}</div>` : ''}
+          </div>`;
+        }).join('')}</div>`;
+      }
+    }
+
+    // CHRONO
+    function renderChrono() {
+      const m = String(Math.floor(leftSec / 60)).padStart(2, '0');
+      const s = String(leftSec % 60).padStart(2, '0');
+      const el = document.getElementById('ag-clock');
+      if (el) {
+        el.textContent = `${m}:${s}`;
+        el.classList.toggle('text-rose-400', leftSec <= 30 && Boolean(chronoInt));
+        el.classList.toggle('text-sky-400', !(leftSec <= 30 && Boolean(chronoInt)));
+      }
+      const btn = document.getElementById('ag-play-btn');
+      if (btn) btn.textContent = chronoInt ? '⏸ Pause' : '▶ Démarrer le chrono';
+    }
+    function setChronoDuration(s) { stopChrono(); durationSec = s; leftSec = s; renderChrono(); }
+    function stopChrono() { if (chronoInt) { clearInterval(chronoInt); chronoInt = null; } renderChrono(); }
+    function resetChrono() { stopChrono(); leftSec = durationSec; renderChrono(); }
+    function toggleChrono() {
+      if (chronoInt) { stopChrono(); return; }
+      if (leftSec <= 0) leftSec = durationSec;
+      chronoInt = setInterval(() => {
+        leftSec--;
+        renderChrono();
+        if (leftSec <= 0) {
+          stopChrono();
+          try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.frequency.value = 780; g.gain.setValueAtTime(0.2, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+            o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.5);
+          } catch (_) {}
+          if (currentMode === 'student' && !graded) gradeAll();
+        }
+      }, 1000);
+      renderChrono();
+    }
+
+    // IMPRESSION & EXPORT WORD
+    function printSheet(mode) {
+      if (currentMode !== 'student') setMode('student');
+      // Peupler les solutions avant impression corrigé
+      currentSeries.forEach(q => {
+        const fb = document.getElementById('qfb-' + q.idx);
+        const ansTxt = (typeof q.answer === 'number' ? AutoGen.fmtFr(q.answer, 3) : q.answer) + (q.unit ? ' ' + q.unit : '');
+        if (fb && !fb.innerHTML) fb.innerHTML = `<div class="font-extrabold mb-1">Réponse : ${ansTxt}</div><div>${q.stepsHtml}</div>`;
+      });
+      document.getElementById('ag-print-title').textContent = mode === 'teacher'
+        ? `CORRIGÉ ENSEIGNANT — Automatismes (${activeLevelLabel})`
+        : `Rituel Automatismes — ${activeLevelLabel}`;
+      document.getElementById('ag-print-student-row').style.display = mode === 'teacher' ? 'none' : 'flex';
+      document.body.classList.remove('print-student', 'print-teacher');
+      document.body.classList.add(mode === 'teacher' ? 'print-teacher' : 'print-student');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-student', 'print-teacher'), 1200);
+    }
+
+    function exportDoc(mode) {
+      AutoGen.exportSeriesToWord(currentSeries, mode, activeLevelLabel);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (currentMode === 'project' && projectLayout === 'slide') {
+        if (e.key === 'ArrowRight') moveSlide(1);
+        if (e.key === 'ArrowLeft') moveSlide(-1);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+      if (localStorage.getItem('font-dyslexic') === '1') {
+        document.body.classList.add('font-dyslexic');
+        document.getElementById('ag-dys-btn')?.classList.add('bg-emerald-600', 'text-white');
+      }
+      renderRecord();
+      selectLevel('all');
+    });
+  </script>
+</body>
+</html>
