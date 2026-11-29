@@ -417,9 +417,9 @@ for (const sm of indexHtml.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/g
 }
 check('P31 : Modale Extrait Gratuit Fascicules 1-clic (sans mailto) + 0 erreur JS index.html', indexHtml.includes('fascicule-preview-modal') && indexHtml.includes('openFasciculePreview') && !indexHtml.includes('Demande%20Echantillon') && indexJsOk, '5 fascicules feuilletables + Payhip direct OK');
 
-// 4u. P32 : PWA Service Worker v14 complet avec tous les modules Phase 1 + Phase 2 + V3
-const swP32Ok = swCode.includes('v14') && swCode.includes('prof.html') && swCode.includes('site-shell.js') && swCode.includes('revisions.html') && swCode.includes('revisions-data.js') && swCode.includes('tp-maths-interactive.js') && swCode.includes('og-banner.png');
-check('P32 : Service Worker PWA v14 complet (Phase 1 + Phase 2 + Architecture V3 hors-ligne)', swP32Ok, 'sw.js v14 synchronisé');
+// 4u. P32 : PWA Service Worker v15 complet avec tous les modules Phase 1 + Phase 2 + V3 + BO 2026
+const swP32Ok = swCode.includes('v15') && swCode.includes('prof.html') && swCode.includes('site-shell.js') && swCode.includes('revisions.html') && swCode.includes('revisions-data.js') && swCode.includes('tp-maths-interactive.js') && swCode.includes('og-banner.png');
+check('P32 : Service Worker PWA v15 complet (Phase 1 + Phase 2 + Architecture V3 hors-ligne)', swP32Ok, 'sw.js v15 synchronisé');
 
 // 4v. Architecture V3 (V3-1 Stepper 6 étapes, V3-2 Navbar 5 piliers, V3-3 Espace Prof & 6 Portails, V3-4 Accueil Double Vue)
 const strayRegexArt = activeHtmlFiles.filter(f => /\$1\s*<i\b/.test(read(f)));
@@ -449,6 +449,14 @@ const ccfPc16 = ccfItems.filter(it => it.subject === 'sciences' && (it.groupemen
 const ccfRawDollarTitles = ccfItems.filter(it => /\$/.test(it.title)).length;
 const grpBoOk = ccfHtml.includes('value="Grp A"') && ccfHtml.includes('value="Grp 1"') && ccfMathsAbc >= 30 && ccfPc16 >= 30 && ccfRawDollarTitles === 0 && !indexHtml.includes('Terminale Bac Pro (Groupements 1 à 6)');
 check('V3-5 : Distinction BO stricte Groupements Maths (A, B, C) vs Physique-Chimie (1 à 6) sur tous les niveaux', grpBoOk, `${ccfMathsAbc} Maths A–C, ${ccfPc16} PC 1–6, ${ccfRawDollarTitles} $ brut`);
+
+// 4w. Conformité réglementaire BO 2019–2026 (CAP 12/8, Bac Pro 2×10 /20, DNB 2026, Certificats de Spécialisation, 0 titre slug brut)
+const wrongCsCount = activeHtmlFiles.filter(f => /Certificats?\s+de\s+Spécialité/i.test(read(f))).length;
+const htCap128 = htCode.includes('max1: 12, max2: 8') && htCode.includes('17 juin 2020') && !htCode.includes('window.print()');
+const dnb2026Ok = read('ressources/3pm/maths/types-brevet/cours.html').includes('40 %') && read('ressources/3pm/maths/types-brevet/cours.html').includes('SANS calculatrice') && read('3eme-prepa-metiers.html').includes('DNB Pro 2026');
+const actu28Ok = read('actualites/28-epreuve-ponctuelle-terminale.html').includes('20 points') && !read('actualites/28-epreuve-ponctuelle-terminale.html').includes('Note sur 10 points');
+const actuRawTitles = actuFiles.filter(f => /<h1[^>]*>[A-Z][a-z]+(?:\s+[a-z0-9-]+){1,5}<\/h1>/.test(read('actualites/' + f))).length;
+check('BO-2026 : Conformité réglementaire (CAP 12/8, Bac Pro 2×10, DNB 2026, CS, 0 window.print, 44/44 titres soignés)', wrongCsCount === 0 && htCap128 && dnb2026Ok && actu28Ok && actuRawTitles === 0, `${wrongCsCount} CS erroné, CAP 12/8=${htCap128}, DNB26=${dnb2026Ok}, ${actuRawTitles} titre brut`);
 
 // 5. Sitemap check
 const sitemap = read('sitemap.xml');

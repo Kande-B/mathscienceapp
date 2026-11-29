@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maths-sciences-v14-offline-pwa';
+const CACHE_NAME = 'maths-sciences-v15-offline-pwa';
 const urlsToCache = [
   './',
   './index.html',

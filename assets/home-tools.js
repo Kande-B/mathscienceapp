@@ -289,7 +289,7 @@
     { cat: 'algebre', title: 'Équation du 2nd degré (ax² + bx + c = 0)', level: '1ère • Term', formula: 'Δ = b² − 4ac   •   Si Δ > 0 : x<sub>1,2</sub> = (−b ± √Δ) / (2a)   •   Sommet : x<sub>S</sub> = −b / (2a)', note: 'Si Δ = 0 : x<sub>0</sub> = −b / (2a). Si Δ < 0 : aucune racine réelle.' },
     { cat: 'algebre', title: 'Suites arithmétiques & géométriques', level: '1ère • Term', formula: 'Arithm. : u<sub>n</sub> = u<sub>0</sub> + n·r   |   Géom. : u<sub>n</sub> = u<sub>0</sub> × q<sup>n</sup>', note: 'Somme arithm. : S = N × (u<sub>1er</sub> + u<sub>dernier</sub>)/2  •  Somme géom. : u<sub>0</sub>·(1 − q<sup>n+1</sup>)/(1 − q)' },
     { cat: 'algebre', title: 'Dérivées usuelles', level: '1ère • Term • BTS', formula: '(k)\' = 0  •  (ax + b)\' = a  •  (x<sup>n</sup>)\' = n·x<sup>n−1</sup>  •  (1/x)\' = −1/x²  •  (e<sup>x</sup>)\' = e<sup>x</sup>  •  (ln x)\' = 1/x', note: 'Tangente en a : y = f\'(a)(x − a) + f(a). Signe de f\'(x) ⇒ variations de f.' },
-    { cat: 'algebre', title: 'Logarithmes & Exponentielle', level: 'Term • BTS', formula: 'ln(a·b) = ln a + ln b   •   ln(a<sup>n</sup>) = n·ln a   •   log(10<sup>n</sup>) = n   •   e<sup>ln x</sup> = x', note: 'Indispensable en acoustique (dB), chimie (pH = −log[H₃O⁺]) et décroissance.' },
+    { cat: 'algebre', title: 'Logarithmes & Exponentielle', level: 'Term • BTS', formula: 'log(10<sup>n</sup>) = n  •  log(a·b) = log a + log b  |  Complément BTS : ln(a·b) = ln a + ln b  •  e<sup>ln x</sup> = x', note: 'BO Term Bac Pro (Grp A–C) : log décimal & exp base q au tronc commun (dB, pH = −log[H₃O⁺]). ln et eˣ relèvent du programme complémentaire BTS.' },
 
     // Géométrie & Trigo
     { cat: 'geometrie', title: 'Pythagore & Trigonométrie (triangle rectangle)', level: '3PM • CAP • 2nde', formula: 'BC² = AB² + AC²   •   cos(α) = Adj/Hyp  •  sin(α) = Opp/Hyp  •  tan(α) = Opp/Adj', note: 'Moyen mnémotechnique : SOH – CAH – TOA. Vérifier la calculatrice en mode DEG !' },
@@ -321,7 +321,7 @@
 
     // Mémo Calculatrices Examen
     { cat: 'calc', title: 'NumWorks — Raccourcis Essentiels Bac Pro', level: 'Examen / CCF', formula: 'Stats 2 var : Régression → Tableau → Graphique  •  Suites : App Suites  •  Équations : App Équations → Résoudre', note: 'Dérivée en un point : Fonctions → Tracer → OK → Calculer → Nombre dérivé. Mode Examen : Paramètres → Mode examen (LED clignote).' },
-    { cat: 'calc', title: 'Casio Graph 35+E / TI-83 — Pièges à éviter le jour J', level: 'Examen / CCF', formula: 'Vérifier le mode Degré (DEG) pour la trigo  •  Parenthèses au dénominateur : (a+b)/(c+d)  •  Touche (−) pour nombre négatif', note: 'Mode Examen obligatoire à l’épreuve ponctuelle : LED clignotante verte (Casio : éteinte puis COS + 7 + AC/ON).' }
+    { cat: 'calc', title: 'Casio Graph 35+E / TI-83 — Pièges à éviter le jour J', level: 'Examen / CCF', formula: 'Vérifier le mode Degré (DEG) pour la trigo  •  Parenthèses au dénominateur : (a+b)/(c+d)  •  Touche (−) pour nombre négatif', note: 'Mode Examen obligatoire à l’épreuve ponctuelle Bac Pro (Casio : COS + 7 + AC/ON). DNB 2026 : calculatrice INTERDITE en Partie 1 Automatismes (20 min / 6 pts) !' }
   ];
 
   let activeFormulaCat = 'all';
@@ -369,21 +369,6 @@
           <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">${f.note}</p>
         </div>
       `).join('');
-    },
-    print() {
-      const w = window.open('', '_blank', 'width=900,height=700');
-      if (!w) return;
-      const rows = FORMULAS.map(f => `
-        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin-bottom:10px;break-inside:avoid;">
-          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:4px;">
-            <span>${f.title}</span><span style="color:#4f46e5;font-size:11px;">${f.level}</span>
-          </div>
-          <div style="font-family:monospace;font-size:12px;background:#f1f5f9;padding:6px 10px;border-radius:6px;margin-bottom:4px;">${f.formula}</div>
-          <div style="font-size:11px;color:#475569;">${f.note}</div>
-        </div>
-      `).join('');
-      w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Formulaire Officiel Maths-Sciences — ProfPro</title><style>body{font-family:Inter,Arial,sans-serif;padding:24px;color:#0f172a;}h1{font-size:20px;margin:0 0 4px;}p.sub{font-size:12px;color:#64748b;margin:0 0 18px;}@media print{body{padding:0;}}</style></head><body><h1>Formulaire Officiel Maths &amp; Physique-Chimie (CAP • Bac Pro • BTS)</h1><p class="sub">profpro-mathsciences.fr — Fiche mémo révisions &amp; CCF</p>${rows}<script>window.onload=()=>window.print();</script></body></html>`);
-      w.document.close();
     }
   };
 
@@ -430,9 +415,9 @@
     setDiploma(dip) {
       ccfDiploma = dip;
       const cfg = {
-        bacpro: { l1: 'CCF 1 — Mathématiques (/20)', l2: 'CCF 2 — Physique-Chimie (/20)', max1: 20, max2: 20, c1: 1.5, c2: 1.5, info: 'Bac Pro : 2 situations CCF (Maths + Physique-Chimie) notées sur 20. Moyenne ≥ 10/20 validée ; entre 8 et 10 : oral de contrôle.' },
-        cap:    { l1: 'Situation 1 — Mathématiques (/10)', l2: 'Situation 2 — Physique-Chimie (/10)', max1: 10, max2: 10, c1: 1, c2: 1, info: 'CAP : Épreuve EG2 composée de deux situations (Maths sur 10 pts + Sciences sur 10 pts), cumulées sur 20 points.' },
-        bts:    { l1: 'Mathématiques BTS (/20)', l2: 'Physique Appliquée / STI (/20)', max1: 20, max2: 20, c1: 2, c2: 3, info: 'BTS (ELT / CRI) : pondération personnalisable (ex. Coef. 2 Maths / Coef. 3 Physique Appliquée).' }
+        bacpro: { l1: 'Sous-épreuve Mathématiques (/20 : S1 1ère /10 + S2 Term /10)', l2: 'Sous-épreuve Physique-Chimie (/20 : S1 1ère /10 + S2 Term /10)', max1: 20, max2: 20, c1: 1.5, c2: 1.5, info: 'Bac Pro (Arrêté 17 juin 2020) : 2 sous-épreuves distinctes notées chacune /20 — Maths (2 situations × 45 min, /10 + /10) et Physique-Chimie (2 situations × 45 min à 1 h max, /10 + /10).' },
+        cap:    { l1: 'Situation 1 — Mathématiques (45 min, /12 pts)', l2: 'Situation 2 — Physique-Chimie (45 min, /8 pts)', max1: 12, max2: 8, c1: 1, c2: 1, info: 'CAP (Arrêté 30 août 2019 — Unité UG2) : 2 situations de 45 min en 2e année — Mathématiques sur 12 points + Physique-Chimie sur 8 points = total sur 20 points.' },
+        bts:    { l1: 'Mathématiques BTS (/20)', l2: 'Physique Appliquée / STI (/20)', max1: 20, max2: 20, c1: 2, c2: 3, info: 'BTS (Électrotechnique / CRCI) : pondération personnalisable selon le règlement d’examen de la spécialité.' }
       }[dip];
 
       document.querySelectorAll('#ccf-diploma-btns button').forEach(b => {
@@ -468,7 +453,7 @@
 
       let avg = 0;
       if (ccfDiploma === 'cap') {
-        avg = n1 + n2; // /10 + /10 = /20
+        avg = n1 + n2; // BO CAP UG2 : /12 Maths + /8 PC = /20
       } else {
         avg = (n1 * c1 + n2 * c2) / (c1 + c2);
       }
@@ -540,14 +525,6 @@
           : `Maîtrise fragile (${earned.toFixed(1).replace('.', ',')} / ${totalMax} pts bruts). Reprendre les automatismes et méthodes guidées.`;
         apprEl.textContent = text;
       }
-    },
-    printGrid() {
-      const { earned, totalMax, on20 } = this.computeCompScore();
-      const w = window.open('', '_blank', 'width=850,height=650');
-      if (!w) return;
-      const rows = compState.map(c => `<tr><td style="padding:8px;border:1px solid #cbd5e1;font-weight:700;">${c.code} — ${c.name}</td><td style="padding:8px;border:1px solid #cbd5e1;font-size:12px;">${c.desc}</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">${MASTERY[c.level].code} (${MASTERY[c.level].label})</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:center;">${(c.max * MASTERY[c.level].ratio).toFixed(2).replace('.', ',')} / ${c.max}</td></tr>`).join('');
-      w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Grille Évaluation CCF C1-C5 — ProfPro</title><style>body{font-family:Inter,Arial,sans-serif;padding:24px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:16px;}th{background:#f1f5f9;padding:8px;border:1px solid #cbd5e1;font-size:12px;text-align:left;}</style></head><body><h2>Grille Nationale d’Évaluation par Compétences (CCF Voie Pro)</h2><p>Élève : ___________________________ &nbsp;&nbsp; Classe : ____________ &nbsp;&nbsp; Date : ____/____/20__</p><table><thead><tr><th>Compétence</th><th>Descriptif</th><th style="text-align:center;">Niveau</th><th style="text-align:center;">Points</th></tr></thead><tbody>${rows}</tbody></table><p style="margin-top:18px;font-size:16px;"><strong>Note proposée (arrondie au 0,5 pt) : ${on20.toFixed(1).replace('.', ',')} / 20</strong> <span style="font-size:12px;color:#64748b;">(${earned.toFixed(2).replace('.', ',')} / ${totalMax} pts bruts)</span></p><p style="font-size:11px;color:#64748b;">Généré avec profpro-mathsciences.fr</p><script>window.onload=()=>window.print();</script></body></html>`);
-      w.document.close();
     }
   };
 

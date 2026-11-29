@@ -293,7 +293,7 @@
                 <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                   <i class="fa-solid fa-newspaper text-sky-500"></i> Magazine &amp; Guides (44 dossiers)
                 </div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">CCF, Chef-d'œuvre, PIX, Sécurité &amp; Méthodes</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">CCF, Projet (ex-Chef-d'œuvre), PIX, Sécurité &amp; Méthodes</div>
               </a>
               <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
               <a href="${R}index.html#fascicules" class="block px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-950/70 text-xs font-extrabold text-amber-800 dark:text-amber-300 transition-colors">
